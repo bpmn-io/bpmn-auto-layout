@@ -53,15 +53,19 @@ npm run benchmark:fixture -- <fixture-name-or-path> <iterations>
 The command accepts a fixture name or a path below `test/fixtures/`, excludes
 20 warm-ups, and reports average, p50, and p90 layout times.
 
-Check a fixture's resilience to arbitrary BPMN `flowElements` ordering:
+Stress-test that a fixture's layout is independent of BPMN XML order:
 
 ```sh
-npm run test:xml-order -- <fixture-name-or-path>
+npm run test:xml-order -- <fixture-name-or-path> [--orders <n>] [--seed <n>]
+npm run test:xml-order -- --all [--details] [--json <path>]
 ```
 
-The command lays out authored, ID-sorted, and reversed scoped orders. It rejects
-missing DI and hard geometry defects, then reports each variant's metrics and
-delta from authored order. Use it to investigate a fixture on demand; add
+The command lays out authored, ID-sorted, reversed, and seeded random orders
+(20 by default) and fingerprints each layout's DI. It passes only when every
+order yields the identical layout without missing DI or hard geometry defects;
+otherwise it lists each distinct layout with its orders, metrics, and differing
+elements. `--all` measures the whole corpus and summarizes order-dependent
+fixtures. Use it to judge whether a change moves toward order independence; add
 fixture-specific semantic invariants to `test/XmlOrderInvarianceSpec.ts` when
 the property is permanent.
 

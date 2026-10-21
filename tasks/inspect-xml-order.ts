@@ -2,43 +2,28 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { BpmnModdle } from "bpmn-moddle";
 import { convertAll } from "bpmn-to-image";
 
 import { layoutProcess } from "../dist/index.js";
-import { isBpmndiType } from "../lib/layout/bpmn/Types.js";
 import {
 	METRIC_KEYS,
 	evaluateMetrics,
 } from "../test/metrics/evaluateMetrics.js";
 import { resolveFixturePath } from "./benchmark-fixture.js";
 import {
+	diffDi,
+	type DiDifference,
+	type DiSnapshot,
+	readDiSnapshot,
+} from "./xml-order-di.js";
+import {
 	reorderFlowElements,
 	XML_ORDER_VARIANTS,
 } from "./xml-order-variants.js";
 
-type Bounds = {
-	x: number;
-	y: number;
-	width: number;
-	height: number;
-};
-type Waypoint = {
-	x: number;
-	y: number;
-};
-type DiSnapshot = {
-	edges: Map<string, Waypoint[]>;
-	shapes: Map<string, Bounds>;
-};
 type MetricValues = NonNullable<
 	Awaited<ReturnType<typeof evaluateMetrics>>["current"]
 >;
-type DiDifference = {
-	changedEdges: string[];
-	movedShapes: string[];
-	resizedShapes: string[];
-};
 type VariantReport = {
 	primaryPathDiagnostics: Array<{
 		edgeId: string | undefined;
@@ -163,134 +148,6 @@ function metricDelta(
 		}),
 	);
 }
-
-async function readDiSnapshot(xml: string): Promise<DiSnapshot> {
-	const { rootElement } = await new BpmnModdle().fromXML(xml);
-	const edges = new Map<string, Waypoint[]>();
-	const shapes = new Map<string, Bounds>();
-
-	for (const diagram of rootElement.diagrams || []) {
-		for (const element of diagram.plane?.planeElement || []) {
-			if (
-				isBpmndiType(element, "bpmndi:BPMNShape") &&
-				hasBounds(element.bounds)
-			) {
-				const id = element.bpmnElement?.id;
-
-				if (typeof id === "string") {
-					shapes.set(id, element.bounds);
-				}
-			} else if (
-				isBpmndiType(element, "bpmndi:BPMNEdge") &&
-				hasWaypoints(element.waypoint)
-			) {
-				const id = element.bpmnElement?.id;
-
-				if (typeof id === "string") {
-					edges.set(id, element.waypoint);
-				}
-			}
-		}
-	}
-
-	return { edges, shapes };
-}
-
-function diffDi(authored: DiSnapshot, variant: DiSnapshot): DiDifference {
-	const changedEdges: string[] = [];
-	const movedShapes: string[] = [];
-	const resizedShapes: string[] = [];
-
-	for (const [id, authoredBounds] of authored.shapes) {
-		const variantBounds = variant.shapes.get(id);
-
-		if (!variantBounds) {
-			movedShapes.push(`${id} (missing)`);
-			continue;
-		}
-
-		if (
-			authoredBounds.x !== variantBounds.x ||
-			authoredBounds.y !== variantBounds.y
-		) {
-			movedShapes.push(
-				`${id} (${formatShapeMovement(authoredBounds, variantBounds)})`,
-			);
-		}
-		if (
-			authoredBounds.width !== variantBounds.width ||
-			authoredBounds.height !== variantBounds.height
-		) {
-			resizedShapes.push(
-				`${id} (${formatShapeResize(authoredBounds, variantBounds)})`,
-			);
-		}
-	}
-
-	for (const [id, authoredWaypoints] of authored.edges) {
-		const variantWaypoints = variant.edges.get(id);
-
-		if (
-			!variantWaypoints ||
-			!equalWaypoints(authoredWaypoints, variantWaypoints)
-		) {
-			changedEdges.push(id);
-		}
-	}
-
-	return { changedEdges, movedShapes, resizedShapes };
-}
-
-function formatShapeMovement(authored: Bounds, variant: Bounds): string {
-	return `dx=${variant.x - authored.x}, dy=${variant.y - authored.y}`;
-}
-
-function formatShapeResize(authored: Bounds, variant: Bounds): string {
-	return `dw=${variant.width - authored.width}, dh=${variant.height - authored.height}`;
-}
-
-function equalWaypoints(first: Waypoint[], second: Waypoint[]): boolean {
-	return (
-		first.length === second.length &&
-		first.every((point, index) => {
-			const other = second[index];
-
-			return point.x === other.x && point.y === other.y;
-		})
-	);
-}
-
-function hasBounds(value: unknown): value is Bounds {
-	return (
-		!!value &&
-		typeof value === "object" &&
-		"x" in value &&
-		"y" in value &&
-		"width" in value &&
-		"height" in value &&
-		typeof value.x === "number" &&
-		typeof value.y === "number" &&
-		typeof value.width === "number" &&
-		typeof value.height === "number"
-	);
-}
-
-function hasWaypoints(value: unknown): value is Waypoint[] {
-	return (
-		Array.isArray(value) &&
-		value.every((point) => {
-			return (
-				!!point &&
-				typeof point === "object" &&
-				"x" in point &&
-				"y" in point &&
-				typeof point.x === "number" &&
-				typeof point.y === "number"
-			);
-		})
-	);
-}
-
 function createReportHtml(manifest: {
 	fixture: string;
 	reports: Array<

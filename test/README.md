@@ -150,23 +150,42 @@ The command writes `<fixture>.input.{png,svg}` from existing fixture DI and
 `<fixture>.{png,svg}` from current layouter output to `output/rendered/`. It
 rejects failure fixtures.
 
-## XML-order checks
+## XML-order stress test
 
-Test any normal fixture against deterministic semantic-collection order
-variants:
+The layout must not depend on XML declaration order. Stress-test any normal
+fixture, or several:
 
 ```sh
 npm run test:xml-order -- gateway.multiple
+npm run test:xml-order -- gateway.multiple --orders 100 --seed 42
 ```
 
-The command lays out authored, ID-sorted, reversed, and three seeded orders.
-Variants independently reorder unordered root elements, flow elements,
-artifacts, participants, message flows, flow references, data associations, and
-lane membership references. Lane sibling order is preserved because it defines
-their visual top-to-bottom order. The check rejects missing DI and Band-A
-geometry defects, then reports every variant's metrics and delta from authored
-order. It is an on-demand diagnostic rather than a snapshot assertion: add
-permanent semantic or normalized-geometry invariants to
+The command lays out the authored, ID-sorted, and reversed orders plus seeded
+random shuffles, `--orders` in total (default 20). Each shuffle independently
+reorders unordered root elements, flow elements, artifacts, participants,
+message flows, flow references, data associations, and lane membership
+references; a seed always produces the same orders. Lane sibling order is
+preserved because it defines their visual top-to-bottom order.
+
+Every generated layout is reduced to a fingerprint of its DI: shape bounds,
+expanded and horizontal flags, edge waypoints, label bounds, and diagram plane,
+keyed by BPMN element ID. The command groups orders by fingerprint and passes
+only when **all orders produce the identical layout** without errors, missing
+DI, or Band-A geometry defects. Otherwise it fails and lists each distinct
+layout with its orders, metrics, metric delta, and the shapes, edges, and
+labels that differ from the first layout.
+
+Measure the whole corpus with `--all`, which prints one line per fixture and a
+summary table of order-dependent fixtures with their crossing and bend ranges:
+
+```sh
+npm run test:xml-order -- --all --json test/output/xml-order/baseline.json
+```
+
+Add `--details` for per-layout differences and `--json <path>` for a
+machine-readable report to compare runs. The stress test is an on-demand
+diagnostic rather than part of `npm test`: add permanent semantic or
+normalized-geometry invariants to
 [`XmlOrderInvarianceSpec.ts`](XmlOrderInvarianceSpec.ts).
 
 Render the same variants for side-by-side visual review:

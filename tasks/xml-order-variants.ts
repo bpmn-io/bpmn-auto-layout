@@ -35,21 +35,69 @@ export const XML_ORDER_CORE_VARIANTS: readonly XmlOrderVariant[] = [
 
 export const XML_ORDER_VARIANTS: readonly XmlOrderVariant[] = [
 	...XML_ORDER_CORE_VARIANTS,
-	...[
-		0x1357_9bdf,
-		0x2468_ace0,
-		0x5eed_1234,
-	].map((seed): XmlOrderVariant => ({
-		name: `seed-${seed.toString(16)}`,
-		reorder: (elements) =>
-			[...elements].sort((a, b) => {
-				return (
-					stableOrderKey(a, seed) - stableOrderKey(b, seed) ||
-					elementKey(a).localeCompare(elementKey(b))
-				);
-			}),
-	})),
+	...[0x1357_9bdf, 0x2468_ace0, 0x5eed_1234].map(createSeededXmlOrderVariant),
 ];
+
+/**
+ * Shuffles every reordered collection independently. The result depends only
+ * on the seed and the collection contents, never on the incoming order.
+ */
+export function createSeededXmlOrderVariant(seed: number): XmlOrderVariant {
+	const normalizedSeed = seed >>> 0;
+
+	return {
+		name: `seed-${normalizedSeed.toString(16).padStart(8, "0")}`,
+		reorder: (elements) => {
+			const shuffled = [...elements].sort((a, b) => {
+				return elementKey(a).localeCompare(elementKey(b));
+			});
+			const random = createRandom(
+				hashString(shuffled.map(elementKey).join("\n"), normalizedSeed),
+			);
+
+			for (let index = shuffled.length - 1; index > 0; index--) {
+				const target = Math.floor(random() * (index + 1));
+
+				[shuffled[index], shuffled[target]] = [
+					shuffled[target],
+					shuffled[index],
+				];
+			}
+
+			return shuffled;
+		},
+	};
+}
+
+/**
+ * Returns the core variants followed by seeded shuffles, `count` in total.
+ * The same `count` and `seed` always produce the same variants.
+ */
+export function createXmlOrderVariants(
+	count: number,
+	seed: number,
+): XmlOrderVariant[] {
+	if (!Number.isInteger(count) || count < XML_ORDER_CORE_VARIANTS.length) {
+		throw new Error(
+			`Order count must be an integer of at least ${XML_ORDER_CORE_VARIANTS.length}.`,
+		);
+	}
+
+	const random = createRandom(seed >>> 0);
+	const variants = [...XML_ORDER_CORE_VARIANTS];
+	const seeds = new Set<number>();
+
+	while (variants.length < count) {
+		const variantSeed = Math.floor(random() * 0x1_0000_0000) >>> 0;
+
+		if (!seeds.has(variantSeed)) {
+			seeds.add(variantSeed);
+			variants.push(createSeededXmlOrderVariant(variantSeed));
+		}
+	}
+
+	return variants;
+}
 
 export async function reorderFlowElements(
 	xml: string,
@@ -133,15 +181,31 @@ function reorderLaneSetMembership(
 	}
 }
 
-function stableOrderKey(element: BpmnElement, seed: number): number {
-	let hash = seed >>> 0;
+function hashString(value: string, seed: number): number {
+	let hash = (seed ^ 0x811c_9dc5) >>> 0;
 
-	for (const character of elementKey(element)) {
-		hash ^= character.charCodeAt(0);
+	for (let index = 0; index < value.length; index++) {
+		hash ^= value.charCodeAt(index);
 		hash = Math.imul(hash, 0x0100_0193) >>> 0;
 	}
 
 	return hash;
+}
+
+// mulberry32: small, fast, and well distributed for test shuffles.
+function createRandom(seed: number): () => number {
+	let state = seed >>> 0;
+
+	return () => {
+		state = (state + 0x6d2b_79f5) >>> 0;
+
+		let value = state;
+
+		value = Math.imul(value ^ (value >>> 15), value | 1);
+		value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+
+		return ((value ^ (value >>> 14)) >>> 0) / 0x1_0000_0000;
+	};
 }
 
 function elementKey(element: BpmnElement): string {
