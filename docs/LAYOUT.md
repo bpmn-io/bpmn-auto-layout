@@ -162,11 +162,13 @@ narrative without forcing their rejoining branch into an outer band.
 For an inclusive split, or another split whose alternatives reconverge, the
 initial primary edge is a candidate rather than a permanent visual decision.
 The layout replays each eligible outgoing edge in an isolated candidate,
-rebuilding semantic policy, ranks, placement, and routing. It accepts only a
-strict geometry-score improvement with no new hard defect, uses at most 16
-candidates per scope, and rejects candidates that enlarge the non-container
-footprint by more than 10%. Thus a default-flow preference is a semantic
-starting point, not a reason to retain an inferior complete geometry.
+rebuilding semantic policy, ranks, placement, and routing. Decisions are
+visited by gateway rank, then gateway ID, and their edges by ID. Each decision
+ranks all evaluated options, including the current edge, by hard defects, then
+geometry score, then footprint, then edge ID; options whose non-container
+footprint exceeds the smallest option's by more than 10% are excluded. The
+replay uses at most 16 candidates per scope. Thus neither declaration order nor
+a default-flow preference retains an inferior complete geometry.
 
 When unobstructed, a spine edge is one horizontal segment from the source's
 right center to the target's left center.

@@ -11,6 +11,7 @@ import {
 import type {
   BpmnElement,
   ProcessLayoutContext,
+  RankAssignment,
   SemanticPolicy
 } from '../../Types.js';
 import type { ModdleElement } from 'moddle';
@@ -42,8 +43,12 @@ export type PrimaryEdgeOptions = {
 type EvaluatedCandidate = {
   candidate: PlacementCandidate;
   policy: SemanticPolicy;
-  ranks: NonNullable<ProcessLayoutContext['semantics']['ranks']>;
+  ranks: RankAssignment;
   score: LayoutScore;
+};
+type PrimaryPathOption = {
+  edge: FlowEdge;
+  result: EvaluatedCandidate;
 };
 
 export function optimizePrimaryPaths(
@@ -67,12 +72,14 @@ export function optimizePrimaryPaths(
   const overrides = new Map(context.options.primaryEdgeOverrides);
   let evaluated = 0;
 
-  for (const decision of collectPrimaryPathDecisions(policy)) {
+  for (const decision of collectPrimaryPathDecisions(policy, ranks)) {
     if (evaluated >= MAX_PRIMARY_PATH_CANDIDATES) {
       break;
     }
 
-    let best = current;
+    const options: PrimaryPathOption[] = decision.current
+      ? [ { edge: decision.current, result: current } ]
+      : [];
 
     for (const edge of decision.candidates) {
       if (
@@ -94,35 +101,33 @@ export function optimizePrimaryPaths(
       }
 
       evaluated++;
+      options.push({ edge, result: candidate });
+    }
 
-      if (introducesHardDefect(candidate.score, baselineScore)) {
-        context.options.primaryPathDiagnostics.push({
-          gatewayId: decision.gateway.id,
-          edgeId: edge.id,
-          score: candidate.score.vector,
-          status: 'rejected-hard-defect'
-        });
-        continue;
-      }
+    const winner = selectPrimaryPathOption(options);
 
-      if (!isBetterCandidate(candidate, best)) {
-        context.options.primaryPathDiagnostics.push({
-          gatewayId: decision.gateway.id,
-          edgeId: edge.id,
-          score: candidate.score.vector,
-          status: 'rejected-quality'
-        });
+    if (!winner) {
+      continue;
+    }
+
+    for (const option of options) {
+      if (option.result === current) {
         continue;
       }
 
       context.options.primaryPathDiagnostics.push({
         gatewayId: decision.gateway.id,
-        edgeId: edge.id,
-        score: candidate.score.vector,
-        status: 'accepted'
+        edgeId: option.edge.id,
+        score: option.result.score.vector,
+        status: option === winner
+          ? 'accepted'
+          : introducesHardDefect(option.result.score, winner.result.score)
+            ? 'rejected-hard-defect'
+            : 'rejected-quality'
       });
-      best = candidate;
     }
+
+    const best = winner.result;
 
     if (best === current) {
       continue;
@@ -155,7 +160,7 @@ export function optimizePrimaryPaths(
 export function collectPrimaryEdgeOptions(
     policy: SemanticPolicy
 ): PrimaryEdgeOptions[] {
-  return collectPrimaryPathDecisions(policy, true, true).map((decision) => ({
+  return collectPrimaryPathDecisions(policy, undefined, true, true).map((decision) => ({
     candidates: [ ...decision.candidates ].sort((a, b) => {
       return (a.id || '').localeCompare(b.id || '');
     }),
@@ -165,6 +170,7 @@ export function collectPrimaryEdgeOptions(
 
 function collectPrimaryPathDecisions(
     policy: SemanticPolicy,
+    ranks?: RankAssignment,
     includeReconverging = false,
     includeUnselected = false
 ): PrimaryPathDecision[] {
@@ -252,17 +258,13 @@ function collectPrimaryPathDecisions(
     decisions.push({
       gateway,
       current,
-      candidates: [ ...candidates ].sort((a, b) => {
-        return (policy.edgeOrder.get(a) ?? 0) - (policy.edgeOrder.get(b) ?? 0);
-      })
+      candidates: [ ...candidates ].sort(compareIds)
     });
   }
 
   return decisions.sort((a, b) => {
-    return (
-      (policy.flowNodeDocumentIndex.get(a.gateway) ?? 0) -
-      (policy.flowNodeDocumentIndex.get(b.gateway) ?? 0)
-    );
+    return (ranks?.rank.get(a.gateway) ?? 0) - (ranks?.rank.get(b.gateway) ?? 0) ||
+      compareIds(a.gateway, b.gateway);
   });
 }
 
@@ -304,30 +306,38 @@ function evaluatePrimaryPathCandidate(
   };
 }
 
-function isBetterCandidate(
-    candidate: EvaluatedCandidate,
-    current: EvaluatedCandidate
-): boolean {
-  if (
-    candidate.score.footprint >
-    current.score.footprint * MAX_FOOTPRINT_GROWTH
-  ) {
-    return false;
+/**
+ * Ranks every option of one decision, including the current selection, so the
+ * result does not depend on which edge XML order selected first. Hard defects
+ * rank first, sprawling options are excluded, and edge IDs break exact ties.
+ */
+function selectPrimaryPathOption(
+    options: PrimaryPathOption[]
+): PrimaryPathOption | null {
+  if (!options.length) {
+    return null;
   }
 
-  const visualDefectComparison = compareScores(
-    candidate.score.vector.slice(0, 7),
-    current.score.vector.slice(0, 7)
-  );
+  const minFootprint = Math.min(...options.map(option => {
+    return option.result.score.footprint;
+  }));
+  const compact = options.filter(option => {
+    return option.result.score.footprint <= minFootprint * MAX_FOOTPRINT_GROWTH;
+  });
 
-  if (
-    visualDefectComparison === 0 &&
-    candidate.score.footprint >= current.score.footprint
-  ) {
-    return false;
-  }
+  return [ ...compact ].sort((a, b) => {
+    return compareScores(a.result.score.hardDefects, b.result.score.hardDefects) ||
+      compareScores(a.result.score.vector, b.result.score.vector) ||
+      a.result.score.footprint - b.result.score.footprint ||
+      compareIds(a.edge, b.edge);
+  })[0] || null;
+}
 
-  return compareScores(candidate.score.vector, current.score.vector) < 0;
+function compareIds(a: BpmnElement, b: BpmnElement): number {
+  const idA = a.id || '';
+  const idB = b.id || '';
+
+  return idA < idB ? -1 : idA > idB ? 1 : 0;
 }
 
 function selectedPrimaryEdge(

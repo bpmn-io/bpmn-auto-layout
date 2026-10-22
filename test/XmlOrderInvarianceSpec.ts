@@ -42,6 +42,7 @@ const INVARIANT_FIXTURES = [
 	"camunda-8-tutorials.ai-intelligent-routing-azure-ai.bpmn",
 	"camunda-8-tutorials.ai-intelligent-routing-huggingface.bpmn",
 	"camunda-8-tutorials.ai-intelligent-routing-openai.bpmn",
+	"gateway.inclusive-split-join.bpmn",
 	"scenario.feedback-side-choice.bpmn",
 ];
 const GATEWAY_SPINE_FLOW_IDS = [
