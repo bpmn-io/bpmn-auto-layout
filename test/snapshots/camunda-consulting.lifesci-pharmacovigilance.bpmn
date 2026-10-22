@@ -174,10 +174,10 @@
         <dc:Bounds x="1602" y="240" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Periodic" bpmnElement="Periodic">
-        <dc:Bounds x="1602" y="560" width="100" height="80" />
+        <dc:Bounds x="1602" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_NoAction" bpmnElement="NoAction">
-        <dc:Bounds x="1602" y="80" width="100" height="80" />
+        <dc:Bounds x="1602" y="560" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Gw_End" bpmnElement="Gw_End" isMarkerVisible="true">
         <dc:Bounds x="2138" y="255" width="50" height="50" />
@@ -263,19 +263,19 @@
         <di:waypoint x="1102" y="440" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_rp_per" bpmnElement="rp_per">
-        <di:waypoint x="1477" y="305" />
-        <di:waypoint x="1477" y="600" />
-        <di:waypoint x="1602" y="600" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1482" y="446" width="60" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_rp_no" bpmnElement="rp_no">
         <di:waypoint x="1477" y="255" />
         <di:waypoint x="1477" y="120" />
         <di:waypoint x="1602" y="120" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1482" y="174" width="74" height="28" />
+          <dc:Bounds x="1482" y="181" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_rp_no" bpmnElement="rp_no">
+        <di:waypoint x="1477" y="305" />
+        <di:waypoint x="1477" y="600" />
+        <di:waypoint x="1602" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1482" y="439" width="74" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sev_out" bpmnElement="sev_out">
@@ -284,14 +284,14 @@
         <di:waypoint x="1327" y="305" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_e2" bpmnElement="e2">
-        <di:waypoint x="1702" y="600" />
-        <di:waypoint x="2163" y="600" />
-        <di:waypoint x="2163" y="305" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_e3" bpmnElement="e3">
         <di:waypoint x="1702" y="120" />
         <di:waypoint x="2163" y="120" />
         <di:waypoint x="2163" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_e3" bpmnElement="e3">
+        <di:waypoint x="1702" y="600" />
+        <di:waypoint x="2163" y="600" />
+        <di:waypoint x="2163" y="305" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_bt2" bpmnElement="bt2">
         <di:waypoint x="716" y="440" />

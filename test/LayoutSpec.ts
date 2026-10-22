@@ -429,7 +429,7 @@ describe('Layout', function(this: SuiteContext) {
 
       assert.strictEqual(centerY('gateway_routing'), spineY);
       assert.deepStrictEqual(
-        alternatives.map(y => y - spineY),
+        alternatives.map(y => y - spineY).sort((a, b) => a - b),
         [ 160, 320, 480 ]
       );
 
@@ -1836,7 +1836,10 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(manualEnd.x + manualEnd.width < mainJoin.x);
       assert.ok(centerY(expedited) < centerY(retry));
       assert.strictEqual(centerY(retry), centerY(manualEnd));
-      assert.ok(centerY(manualEnd) < centerY(periodic));
+      assert.ok(
+        Math.abs(centerY(manualEnd) - centerY(mainJoin)) <=
+          Math.abs(centerY(periodic) - centerY(mainJoin))
+      );
     });
 
     it('should not reserve horizontal bays for boundary handlers across lanes', async function() {

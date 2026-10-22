@@ -192,6 +192,13 @@ Band `0` is the spine. Other bands encode branch meaning:
 A band reservation includes the ranks over which its path exists. Disjoint
 paths may reuse a physical band; overlapping narratives may not.
 
+Band assignment does not use declaration order. Unless a feedback region
+dictates the order, alternatives leaving one split are ordered by how many
+nodes they reach, largest first; target and flow IDs break equal-size ties.
+When no straight edge exists, the largest alternative continues in the
+split's band. Source nodes start band assignment in the same reach-first, ID
+order.
+
 Boundary events stay attached to their host. Escalation events use the top host
 edge and other boundary events use the bottom edge. Events sharing a host side
 are ordered by their handlers' outward destination distance, longest first;

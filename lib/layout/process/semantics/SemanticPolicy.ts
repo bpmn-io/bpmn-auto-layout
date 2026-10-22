@@ -844,10 +844,42 @@ function assignSemanticBands(
   const bands = new Map<FlowNode, number>();
   const occupied = new Map<number, Set<number>>();
   const visited = new Set<FlowNode>();
+  const reachCounts = new Map<FlowNode, number>();
 
   for (const node of nodes) {
     bands.set(node, 0);
   }
+
+  // Structural order replaces XML declaration order; IDs only break exact ties.
+  const reachCount = (start: FlowNode): number => {
+    const cached = reachCounts.get(start);
+
+    if (cached !== undefined) {
+      return cached;
+    }
+
+    const seen = new Set<FlowNode>([ start ]);
+    const pending = [ start ];
+
+    while (pending.length) {
+      const node = getRequired(pending.pop());
+
+      for (const edge of outgoing.get(node) || []) {
+        if (!backEdges.has(edge) && !seen.has(edge.targetRef)) {
+          seen.add(edge.targetRef);
+          pending.push(edge.targetRef);
+        }
+      }
+    }
+
+    reachCounts.set(start, seen.size);
+    return seen.size;
+  };
+  const compareBranchEdges = (a: FlowEdge, b: FlowEdge): number => {
+    return reachCount(b.targetRef) - reachCount(a.targetRef) ||
+      compareIds(a.targetRef, b.targetRef) ||
+      compareIds(a, b);
+  };
 
   const reserveBand = (component: number, base: number, offset: number): number => {
     if (!occupied.has(component)) {
@@ -891,16 +923,21 @@ function assignSemanticBands(
 
       if (depthA !== undefined && depthB !== undefined) {
         return feedbackDirection * (depthA - depthB) ||
-          (edgeIndex.get(a) ?? 0) - (edgeIndex.get(b) ?? 0);
+          compareBranchEdges(a, b);
       }
 
       if (depthA !== undefined || depthB !== undefined) {
         return depthA !== undefined ? -1 : 1;
       }
 
-      return (edgeIndex.get(a) ?? 0) - (edgeIndex.get(b) ?? 0);
+      return compareBranchEdges(a, b);
     });
-    const primary = candidates.find(edge => straightEdges.has(edge)) || candidates[0];
+    const primary = candidates.find(edge => straightEdges.has(edge)) ||
+      (candidates[0] && feedbackBranchDepths.has(candidates[0])
+        ? candidates[0]
+        : candidates.reduce<FlowEdge | undefined>((best, edge) => {
+          return !best || reachCount(edge.targetRef) > reachCount(best.targetRef) ? edge : best;
+        }, undefined));
 
     if (primary) {
       visit(primary.targetRef, band, component);
@@ -923,7 +960,10 @@ function assignSemanticBands(
   const boundaryTargets = new Set<FlowNode>(boundaryEdges.map(edge => edge.targetRef));
   const sources = records
     .filter(record => incomingCount.get(record.element) === 0 && !boundaryTargets.has(record.element))
-    .sort((a, b) => a.index - b.index);
+    .sort((a, b) => {
+      return reachCount(b.element) - reachCount(a.element) ||
+        compareIds(a.element, b.element);
+    });
 
   for (const record of sources) {
     visit(record.element, 0);
@@ -947,7 +987,7 @@ function assignSemanticBands(
     );
   }
 
-  for (const record of [ ...records ].sort((a, b) => a.index - b.index)) {
+  for (const record of [ ...records ].sort((a, b) => compareIds(a.element, b.element))) {
     visit(record.element, 0);
   }
 
@@ -1411,6 +1451,13 @@ function canReachEndEvent(
 
   path.delete(node);
   return false;
+}
+
+function compareIds(a: BpmnElement, b: BpmnElement): number {
+  const idA = typeof a.id === 'string' ? a.id : '';
+  const idB = typeof b.id === 'string' ? b.id : '';
+
+  return idA < idB ? -1 : idA > idB ? 1 : 0;
 }
 
 function branchOffset(index: number, oneSided = false): number {

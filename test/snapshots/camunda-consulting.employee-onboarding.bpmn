@@ -125,10 +125,10 @@
         <dc:Bounds x="566" y="240" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Payroll" bpmnElement="Payroll">
-        <dc:Bounds x="566" y="400" width="100" height="80" />
+        <dc:Bounds x="566" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Desk" bpmnElement="Desk">
-        <dc:Bounds x="566" y="80" width="100" height="80" />
+        <dc:Bounds x="566" y="400" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Join" bpmnElement="Join" isMarkerVisible="true">
         <dc:Bounds x="766" y="255" width="50" height="50" />
@@ -212,14 +212,14 @@
         <di:waypoint x="1952" y="280" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_p_hr" bpmnElement="p_hr">
-        <di:waypoint x="441" y="305" />
-        <di:waypoint x="441" y="440" />
-        <di:waypoint x="566" y="440" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_p_fac" bpmnElement="p_fac">
         <di:waypoint x="441" y="255" />
         <di:waypoint x="441" y="120" />
         <di:waypoint x="566" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_p_fac" bpmnElement="p_fac">
+        <di:waypoint x="441" y="305" />
+        <di:waypoint x="441" y="440" />
+        <di:waypoint x="566" y="440" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_t_safe" bpmnElement="t_safe">
         <di:waypoint x="1477" y="305" />
@@ -230,14 +230,14 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_hr_out" bpmnElement="hr_out">
-        <di:waypoint x="666" y="440" />
-        <di:waypoint x="791" y="440" />
-        <di:waypoint x="791" y="305" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_fac_out" bpmnElement="fac_out">
         <di:waypoint x="666" y="120" />
         <di:waypoint x="791" y="120" />
         <di:waypoint x="791" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_fac_out" bpmnElement="fac_out">
+        <di:waypoint x="666" y="440" />
+        <di:waypoint x="791" y="440" />
+        <di:waypoint x="791" y="305" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_t_none" bpmnElement="t_none">
         <di:waypoint x="1477" y="305" />

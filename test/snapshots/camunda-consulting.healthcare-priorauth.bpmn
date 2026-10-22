@@ -177,226 +177,231 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_Collab">
     <bpmndi:BPMNPlane id="BPMNPlane_Collab" bpmnElement="Collab">
       <bpmndi:BPMNShape id="BPMNShape_Pool_Prov" bpmnElement="Pool_Prov" isHorizontal="true">
-        <dc:Bounds x="1266" y="80" width="882" height="160" />
+        <dc:Bounds x="80" y="1476" width="882" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Pool_Payer" bpmnElement="Pool_Payer" isHorizontal="true">
-        <dc:Bounds x="80" y="320" width="2068" height="1316" />
+        <dc:Bounds x="248" y="80" width="2068" height="1316" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_mf_req" bpmnElement="mf_req">
-        <di:waypoint x="1522" y="200" />
-        <di:waypoint x="1522" y="280" />
-        <di:waypoint x="168" y="280" />
-        <di:waypoint x="168" y="822" />
+        <di:waypoint x="336" y="1516" />
+        <di:waypoint x="336" y="618" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_mf_rec" bpmnElement="mf_rec">
-        <di:waypoint x="1722" y="200" />
-        <di:waypoint x="1722" y="280" />
-        <di:waypoint x="654" y="280" />
-        <di:waypoint x="654" y="822" />
+        <di:waypoint x="536" y="1516" />
+        <di:waypoint x="536" y="1436" />
+        <di:waypoint x="784" y="1436" />
+        <di:waypoint x="784" y="618" />
+        <di:waypoint x="784" y="600" />
+        <di:waypoint x="804" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_mf_det" bpmnElement="mf_det">
-        <di:waypoint x="1922" y="1200" />
-        <di:waypoint x="1922" y="200" />
+        <di:waypoint x="2090" y="1200" />
+        <di:waypoint x="2090" y="1436" />
+        <di:waypoint x="736" y="1436" />
+        <di:waypoint x="736" y="1516" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_Start_R" bpmnElement="Start_R">
-        <dc:Bounds x="1336" y="142" width="36" height="36" />
+        <dc:Bounds x="150" y="1538" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Submit_PA" bpmnElement="Submit_PA">
-        <dc:Bounds x="1472" y="120" width="100" height="80" />
+        <dc:Bounds x="286" y="1516" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Send_Records" bpmnElement="Send_Records">
-        <dc:Bounds x="1672" y="120" width="100" height="80" />
+        <dc:Bounds x="486" y="1516" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Await_Det" bpmnElement="Await_Det">
-        <dc:Bounds x="1872" y="120" width="100" height="80" />
+        <dc:Bounds x="686" y="1516" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_End_R" bpmnElement="End_R">
-        <dc:Bounds x="2072" y="142" width="36" height="36" />
+        <dc:Bounds x="886" y="1538" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_r1" bpmnElement="r1">
-        <di:waypoint x="1372" y="160" />
-        <di:waypoint x="1472" y="160" />
+        <di:waypoint x="186" y="1556" />
+        <di:waypoint x="286" y="1556" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_r2" bpmnElement="r2">
-        <di:waypoint x="1572" y="160" />
-        <di:waypoint x="1672" y="160" />
+        <di:waypoint x="386" y="1556" />
+        <di:waypoint x="486" y="1556" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_r3" bpmnElement="r3">
-        <di:waypoint x="1772" y="160" />
-        <di:waypoint x="1872" y="160" />
+        <di:waypoint x="586" y="1556" />
+        <di:waypoint x="686" y="1556" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_r4" bpmnElement="r4">
-        <di:waypoint x="1972" y="160" />
-        <di:waypoint x="2072" y="160" />
+        <di:waypoint x="786" y="1556" />
+        <di:waypoint x="886" y="1556" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_Lane_AI" bpmnElement="Lane_AI" isHorizontal="true">
-        <dc:Bounds x="110" y="320" width="2038" height="400" />
+        <dc:Bounds x="278" y="80" width="2038" height="400" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Lane_Intake" bpmnElement="Lane_Intake" isHorizontal="true">
-        <dc:Bounds x="110" y="720" width="2038" height="400" />
+        <dc:Bounds x="278" y="480" width="2038" height="400" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Lane_Out" bpmnElement="Lane_Out" isHorizontal="true">
-        <dc:Bounds x="110" y="1120" width="2038" height="516" />
+        <dc:Bounds x="278" y="880" width="2038" height="516" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Start_P" bpmnElement="Start_P">
-        <dc:Bounds x="150" y="822" width="36" height="36" />
+        <dc:Bounds x="318" y="582" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="127" y="863" width="82" height="14" />
+          <dc:Bounds x="295" y="563" width="82" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Eligibility" bpmnElement="Eligibility">
-        <dc:Bounds x="286" y="800" width="100" height="80" />
+        <dc:Bounds x="454" y="560" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Gw_Ev" bpmnElement="Gw_Ev" isMarkerVisible="true">
-        <dc:Bounds x="486" y="815" width="50" height="50" />
+        <dc:Bounds x="654" y="575" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="480" y="796" width="62" height="14" />
+          <dc:Bounds x="648" y="556" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Rec_Msg" bpmnElement="Rec_Msg">
-        <dc:Bounds x="636" y="822" width="36" height="36" />
+        <dc:Bounds x="804" y="582" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="624" y="863" width="60" height="28" />
+          <dc:Bounds x="792" y="623" width="60" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Rec_Timer" bpmnElement="Rec_Timer">
-        <dc:Bounds x="636" y="982" width="36" height="36" />
+        <dc:Bounds x="804" y="742" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="626" y="1023" width="56" height="28" />
+          <dc:Bounds x="794" y="783" width="56" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Chase" bpmnElement="Chase">
-        <dc:Bounds x="772" y="960" width="100" height="80" />
+        <dc:Bounds x="940" y="720" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Gw_Det" bpmnElement="Gw_Det" isMarkerVisible="true">
-        <dc:Bounds x="1172" y="575" width="50" height="50" />
+        <dc:Bounds x="1340" y="175" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1094" y="630" width="86" height="28" />
+          <dc:Bounds x="1322" y="142" width="86" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Gw_Merge" bpmnElement="Gw_Merge" isMarkerVisible="true">
-        <dc:Bounds x="1522" y="575" width="50" height="50" />
+        <dc:Bounds x="1690" y="175" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_End_Esc" bpmnElement="End_Esc">
-        <dc:Bounds x="1529" y="1520" width="36" height="36" />
+        <dc:Bounds x="1697" y="1280" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1513" y="1561" width="69" height="14" />
+          <dc:Bounds x="1681" y="1321" width="69" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Approve" bpmnElement="Approve">
-        <dc:Bounds x="1672" y="1200" width="100" height="80" />
+        <dc:Bounds x="1840" y="1120" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Deny" bpmnElement="Deny">
-        <dc:Bounds x="1322" y="1360" width="100" height="80" />
+        <dc:Bounds x="1490" y="960" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Notify_Det" bpmnElement="Notify_Det">
-        <dc:Bounds x="1872" y="1200" width="100" height="80" />
+        <dc:Bounds x="2040" y="1120" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_End_P" bpmnElement="End_P">
-        <dc:Bounds x="2072" y="1222" width="36" height="36" />
+        <dc:Bounds x="2240" y="1142" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2066" y="1263" width="48" height="14" />
+          <dc:Bounds x="2234" y="1183" width="48" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_MN_Agent" bpmnElement="MN_Agent">
-        <dc:Bounds x="972" y="560" width="100" height="80" />
+        <dc:Bounds x="1140" y="160" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Peer_Review" bpmnElement="Peer_Review">
-        <dc:Bounds x="1322" y="400" width="100" height="80" />
+        <dc:Bounds x="1490" y="320" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_B_SLA" bpmnElement="B_SLA">
-        <dc:Bounds x="1354" y="462" width="36" height="36" />
+        <dc:Bounds x="1522" y="382" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1334" y="523" width="77" height="14" />
+          <dc:Bounds x="1502" y="443" width="77" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_p1" bpmnElement="p1">
-        <di:waypoint x="186" y="840" />
-        <di:waypoint x="286" y="840" />
+        <di:waypoint x="354" y="600" />
+        <di:waypoint x="454" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_p2" bpmnElement="p2">
-        <di:waypoint x="386" y="840" />
-        <di:waypoint x="486" y="840" />
+        <di:waypoint x="554" y="600" />
+        <di:waypoint x="654" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_ev_msg" bpmnElement="ev_msg">
-        <di:waypoint x="536" y="840" />
-        <di:waypoint x="636" y="840" />
+        <di:waypoint x="704" y="600" />
+        <di:waypoint x="804" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_p3" bpmnElement="p3">
-        <di:waypoint x="672" y="840" />
-        <di:waypoint x="1022" y="840" />
-        <di:waypoint x="1022" y="640" />
+        <di:waypoint x="840" y="600" />
+        <di:waypoint x="1190" y="600" />
+        <di:waypoint x="1190" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_p4" bpmnElement="p4">
-        <di:waypoint x="1072" y="600" />
-        <di:waypoint x="1172" y="600" />
+        <di:waypoint x="1240" y="200" />
+        <di:waypoint x="1340" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_d_ok" bpmnElement="d_ok">
-        <di:waypoint x="1222" y="600" />
-        <di:waypoint x="1522" y="600" />
+        <di:waypoint x="1390" y="200" />
+        <di:waypoint x="1690" y="200" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1346" y="578" width="53" height="14" />
+          <dc:Bounds x="1514" y="178" width="53" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_mg1" bpmnElement="mg1">
-        <di:waypoint x="1572" y="600" />
-        <di:waypoint x="1722" y="600" />
-        <di:waypoint x="1722" y="1200" />
+        <di:waypoint x="1740" y="200" />
+        <di:waypoint x="1890" y="200" />
+        <di:waypoint x="1890" y="1120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_ap1" bpmnElement="ap1">
-        <di:waypoint x="1772" y="1240" />
-        <di:waypoint x="1872" y="1240" />
+        <di:waypoint x="1940" y="1160" />
+        <di:waypoint x="2040" y="1160" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_nd1" bpmnElement="nd1">
-        <di:waypoint x="1972" y="1240" />
-        <di:waypoint x="2072" y="1240" />
+        <di:waypoint x="2140" y="1160" />
+        <di:waypoint x="2240" y="1160" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_ev_tmr" bpmnElement="ev_tmr">
-        <di:waypoint x="511" y="865" />
-        <di:waypoint x="511" y="1000" />
-        <di:waypoint x="636" y="1000" />
+        <di:waypoint x="679" y="625" />
+        <di:waypoint x="679" y="760" />
+        <di:waypoint x="804" y="760" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_d_no" bpmnElement="d_no">
-        <di:waypoint x="1197" y="625" />
-        <di:waypoint x="1197" y="1400" />
-        <di:waypoint x="1322" y="1400" />
+        <di:waypoint x="1365" y="225" />
+        <di:waypoint x="1365" y="1000" />
+        <di:waypoint x="1490" y="1000" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1202" y="1006" width="32" height="14" />
+          <dc:Bounds x="1370" y="673" width="32" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_d_peer" bpmnElement="d_peer">
-        <di:waypoint x="1197" y="575" />
-        <di:waypoint x="1197" y="440" />
-        <di:waypoint x="1322" y="440" />
+        <di:waypoint x="1365" y="225" />
+        <di:waypoint x="1365" y="360" />
+        <di:waypoint x="1490" y="360" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1202" y="501" width="81" height="14" />
+          <dc:Bounds x="1387" y="338" width="81" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_ev_c" bpmnElement="ev_c">
-        <di:waypoint x="672" y="1000" />
-        <di:waypoint x="772" y="1000" />
+        <di:waypoint x="840" y="760" />
+        <di:waypoint x="940" y="760" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_ev_back" bpmnElement="ev_back">
-        <di:waypoint x="872" y="1000" />
-        <di:waypoint x="1022" y="1000" />
-        <di:waypoint x="1022" y="640" />
+        <di:waypoint x="1040" y="760" />
+        <di:waypoint x="1190" y="760" />
+        <di:waypoint x="1190" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_pr_out" bpmnElement="pr_out">
-        <di:waypoint x="1422" y="440" />
-        <di:waypoint x="1547" y="440" />
-        <di:waypoint x="1547" y="575" />
+        <di:waypoint x="1590" y="360" />
+        <di:waypoint x="1715" y="360" />
+        <di:waypoint x="1715" y="225" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_dn1" bpmnElement="dn1">
-        <di:waypoint x="1422" y="1400" />
-        <di:waypoint x="1922" y="1400" />
-        <di:waypoint x="1922" y="1280" />
+        <di:waypoint x="1590" y="1000" />
+        <di:waypoint x="1610" y="1000" />
+        <di:waypoint x="1610" y="1220" />
+        <di:waypoint x="2020" y="1220" />
+        <di:waypoint x="2020" y="1160" />
+        <di:waypoint x="2040" y="1160" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sla1" bpmnElement="sla1">
-        <di:waypoint x="1372" y="498" />
-        <di:waypoint x="1372" y="518" />
-        <di:waypoint x="1509" y="518" />
-        <di:waypoint x="1509" y="1538" />
-        <di:waypoint x="1529" y="1538" />
+        <di:waypoint x="1540" y="418" />
+        <di:waypoint x="1540" y="438" />
+        <di:waypoint x="1677" y="438" />
+        <di:waypoint x="1677" y="1298" />
+        <di:waypoint x="1697" y="1298" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

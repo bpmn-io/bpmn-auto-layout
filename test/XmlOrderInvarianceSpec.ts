@@ -11,7 +11,9 @@ import { evaluateMetrics, hasBandADefect } from "./metrics/evaluateMetrics.js";
 import {
 	reorderFlowElements,
 	XML_ORDER_CORE_VARIANTS,
+	XML_ORDER_VARIANTS,
 } from "../tasks/xml-order-variants.js";
+import { fingerprintDi, readDiSnapshot } from "../tasks/xml-order-di.js";
 
 import type { BpmnElement } from "../lib/layout/bpmn/Types.js";
 
@@ -35,6 +37,13 @@ const GATEWAY_FIXTURE = "gateway.multiple.bpmn";
 const FINSERV_FIXTURE = "camunda-consulting.finserv-loan-kyc.bpmn";
 const DISCONNECTED_COMPONENT_FIXTURE = "scenario.disconnected-components.bpmn";
 const LINK_CONTINUATION_FIXTURE = "link-event.throw-catch.bpmn";
+const INVARIANT_FIXTURES = [
+	"blueprint.intelligent-routing-with-openai.bpmn",
+	"camunda-8-tutorials.ai-intelligent-routing-azure-ai.bpmn",
+	"camunda-8-tutorials.ai-intelligent-routing-huggingface.bpmn",
+	"camunda-8-tutorials.ai-intelligent-routing-openai.bpmn",
+	"scenario.feedback-side-choice.bpmn",
+];
 const GATEWAY_SPINE_FLOW_IDS = [
 	"Flow_174mdxz",
 	"Flow_0x21408",
@@ -75,7 +84,10 @@ describe("XML order invariance", function () {
 			);
 		}
 
-		assert.deepStrictEqual(componentOrder, ["Activity_15ig4z7", "StartEvent_1"]);
+		assert.deepStrictEqual(componentOrder, [
+			"Activity_15ig4z7",
+			"StartEvent_1",
+		]);
 	});
 
 	it("should stack link throw components before catch continuations", async function () {
@@ -213,6 +225,29 @@ describe("XML order invariance", function () {
 		}
 	});
 
+	for (const fixture of INVARIANT_FIXTURES) {
+		it(`should produce identical DI for ${fixture} across XML orders`, async function () {
+			const xml = await readFile(
+				new URL(`fixtures/${fixture}`, import.meta.url),
+				"utf8",
+			);
+			let expected: string | null = null;
+
+			for (const variant of XML_ORDER_VARIANTS) {
+				const output = (
+					await layoutProcess(await reorderFlowElements(xml, variant))
+				).xml;
+				const fingerprint = fingerprintDi(await readDiSnapshot(output));
+
+				expected ??= fingerprint;
+				assert.strictEqual(
+					fingerprint,
+					expected,
+					`${variant.name} should match the first variant's DI`,
+				);
+			}
+		});
+	}
 });
 
 function swapRetryAndSubprocess<Element extends BpmnElement>(
