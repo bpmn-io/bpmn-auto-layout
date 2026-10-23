@@ -159,8 +159,10 @@ spine is also marked straight before applying the ordinary default-flow
 tie-breaker. Independently originating paths therefore merge into the main
 narrative without forcing their rejoining branch into an outer band.
 
-For an inclusive split, or another split whose alternatives reconverge, the
-initial primary edge is a candidate rather than a permanent visual decision.
+For an inclusive split, the initial primary edge is a candidate rather than a
+permanent visual decision. Other splits, including exclusive and parallel
+gateways, keep their semantic primary edge within a process; only the
+collaboration replay below reconsiders them.
 The layout replays each eligible outgoing edge in an isolated candidate,
 rebuilding semantic policy, ranks, placement, and routing. Decisions are
 visited by gateway rank, then gateway ID, and their edges by ID. Each decision
@@ -596,7 +598,8 @@ Consecutive black-box participants may share a row when they retain the normal
 horizontal gap; process-backed participants always occupy an exclusive row.
 
 After message routing and artifact placement, collaborations with two to four
-process-backed participants and three eligible primary-path decisions replay up
+process-backed participants and three eligible primary-path decisions (any
+gateway, or another split whose alternatives reconverge) replay up
 to 32 stable combinations across at most five gateways. This initial
 collaboration-wide search is reserved for coupled decisions where process-local
 selection is least reliable and full replay remains bounded. Each replay
