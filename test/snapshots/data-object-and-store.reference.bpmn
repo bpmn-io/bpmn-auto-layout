@@ -55,13 +55,13 @@
       <bpmndi:BPMNShape id="BPMNShape_DataStoreReference_1s8fkcv" bpmnElement="DataStoreReference_1s8fkcv">
         <dc:Bounds x="241" y="80" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0pjsin3" bpmnElement="Flow_0pjsin3">
-        <di:waypoint x="116" y="210" />
-        <di:waypoint x="216" y="210" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0himogz" bpmnElement="Flow_0himogz">
         <di:waypoint x="316" y="210" />
         <di:waypoint x="416" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0pjsin3" bpmnElement="Flow_0pjsin3">
+        <di:waypoint x="116" y="210" />
+        <di:waypoint x="216" y="210" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0slz1g1" bpmnElement="Flow_0slz1g1">
         <di:waypoint x="516" y="210" />

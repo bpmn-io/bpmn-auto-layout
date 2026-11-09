@@ -118,6 +118,11 @@ export type BacktrackingConnectionFinding = {
   turns: BacktrackingTurn[];
 };
 
+export type AvoidableBendFinding = {
+  edgeId: MetricId;
+  straight: MetricSegment;
+};
+
 export type LabelShapeOverlapFinding = {
   label: MetricLabelBounds;
   shapeId: MetricId;
@@ -136,6 +141,7 @@ export type MetricFindings = {
   wrongWayDockings: DockingFinding[];
   nonOrthogonalConnections: NonOrthogonalConnectionFinding[];
   backtrackingConnections: BacktrackingConnectionFinding[];
+  avoidableBends: AvoidableBendFinding[];
   labelShapeOverlaps: LabelShapeOverlapFinding[];
   labelEdgeOverlaps: LabelEdgeOverlapFinding[];
 };
@@ -150,6 +156,7 @@ export type LayoutMetrics = {
   wrongWayDockings: number;
   nonOrthogonalConnections: number;
   backtrackingConnections: number;
+  avoidableBends: number;
   bendCount: number;
   averageEdgeLength: number;
   edgeSegmentLengthDeviation: number;

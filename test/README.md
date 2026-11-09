@@ -309,6 +309,7 @@ generated DI:
 | `wrongWayDockings` | attached endpoints whose adjacent segment lacks an outward component normal to the docked side | yes |
 | `nonOrthogonalConnections` | sequence or message flows containing a diagonal segment | yes |
 | `backtrackingConnections` | sequence or message flows containing a 180-degree turn | yes |
+| `avoidableBends` | bent sequence flows whose source and target align on one axis with a clear straight segment between their facing sides | yes |
 | `bendCount` | direction changes in edge waypoint paths | yes |
 | `averageEdgeLength` | average length of edge waypoint polylines | yes |
 | `edgeSegmentLengthDeviation` | standard deviation of positive edge-segment lengths | yes |

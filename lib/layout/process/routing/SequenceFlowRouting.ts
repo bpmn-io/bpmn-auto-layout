@@ -386,7 +386,8 @@ function selectConnectionDocks(
 }
 
 function tryPreferredConnectionRoutes(routing: Routing): MaybeRoute {
-  return tryDirectRoute(routing) ||
+  return tryAlignedVerticalRoute(routing) ||
+    tryDirectRoute(routing) ||
     tryFeedbackRejoinRoute(routing) ||
     tryBranchRoute(routing) ||
     tryCrossBandRoute(routing) ||
@@ -424,6 +425,33 @@ function tryFeedbackRejoinRoute({
   ]);
 
   return isRouteClear(router, route) ? route : null;
+}
+
+/**
+ * A forward flow between vertically aligned shapes takes the straight segment
+ * between their facing sides whenever it is clear, regardless of whether the
+ * flow is classified as a branch. Width differences can make target.x < source.x,
+ * so semantic feedback, not geometry, excludes back edges here.
+ */
+function tryAlignedVerticalRoute({
+  feedback,
+  router,
+  source,
+  sourceCenterX,
+  target,
+  targetCenterX
+}: Routing): MaybeRoute {
+  if (feedback || sourceCenterX !== targetCenterX) {
+    return null;
+  }
+
+  const route = source.y + source.height < target.y
+    ? [ point(sourceCenterX, source.y + source.height), point(targetCenterX, target.y) ]
+    : target.y + target.height < source.y
+      ? [ point(sourceCenterX, source.y), point(targetCenterX, target.y + target.height) ]
+      : null;
+
+  return route && isRouteClear(router, route) ? route : null;
 }
 
 function tryDirectRoute({

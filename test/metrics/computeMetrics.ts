@@ -55,6 +55,9 @@ const moddle = new BpmnModdle();
  *                                least one diagonal segment.
  * - `backtrackingConnections` — sequence and message flows containing at
  *                               least one 180-degree turn.
+ * - `avoidableBends`          — bent sequence flows whose source and target
+ *                               are aligned on one axis with a clear straight
+ *                               segment between their facing sides.
  *
  * Band-C (polish — informational) numbers:
  *
@@ -121,6 +124,7 @@ export async function analyzeMetrics(xml: string): Promise<MetricAnalysis> {
     wrongWayDockings: planes.flatMap(plane => findWrongWayDockings(plane.edges, plane.shapes)),
     nonOrthogonalConnections: planes.flatMap(plane => findNonOrthogonalConnections(plane.edges)),
     backtrackingConnections: planes.flatMap(plane => findBacktrackingConnections(plane.edges)),
+    avoidableBends: planes.flatMap(plane => findAvoidableBends(plane.edges, plane.shapes)),
     labelShapeOverlaps: planes.flatMap(plane => findLabelShapeOverlaps(plane.shapes, plane.edges)),
     labelEdgeOverlaps: planes.flatMap(plane => findLabelEdgeOverlaps(plane.shapes, plane.edges))
   };
@@ -136,6 +140,7 @@ export async function analyzeMetrics(xml: string): Promise<MetricAnalysis> {
     wrongWayDockings: findings.wrongWayDockings.length,
     nonOrthogonalConnections: findings.nonOrthogonalConnections.length,
     backtrackingConnections: findings.backtrackingConnections.length,
+    avoidableBends: findings.avoidableBends.length,
     bendCount: sum(planes, plane => countBends(plane.edges)),
     averageEdgeLength: averageEdgeLength(planes.flatMap(plane => plane.edges)),
     edgeSegmentLengthDeviation: roundScore(segmentLengthDeviation(planes)),
@@ -361,6 +366,123 @@ function findBacktrackingConnections(
   }
 
   return findings;
+}
+
+
+// avoidable bends //////////////////////////////////////////////////
+
+/**
+ * Find bent sequence flows that could have been a single straight segment: the
+ * source and target centers align on one axis, their facing sides are apart,
+ * and the segment between them neither enters an unrelated shape nor runs
+ * along another connection.
+ */
+function findAvoidableBends(
+    edges: readonly MetricEdge[],
+    shapes: readonly MetricShape[]
+): MetricFindings['avoidableBends'] {
+  const findings: MetricFindings['avoidableBends'] = [];
+  const shapeById = new Map(shapes.map(shape => [ shape.id, shape ]));
+
+  for (const edge of edges) {
+    if (!edge.isSequenceFlow || countBends([ edge ]) === 0) {
+      continue;
+    }
+
+    const source = shapeById.get(edge.sourceId);
+    const target = shapeById.get(edge.targetId);
+
+    if (!source || !target || source === target) {
+      continue;
+    }
+
+    const straight = straightSegment(source, target);
+
+    if (
+      straight &&
+      !straightSegmentBlocked(straight, edge, shapes) &&
+      !straightSegmentOverlapsEdge(straight, edge, edges)
+    ) {
+      findings.push({ edgeId: edge.id, straight });
+    }
+  }
+
+  return findings;
+}
+
+function straightSegment(
+    source: MetricShape,
+    target: MetricShape
+): MetricSegment | null {
+  const sourceCenter = center(source);
+  const targetCenter = center(target);
+
+  if (near(sourceCenter.x, targetCenter.x)) {
+    if (source.y + source.height < target.y) {
+      return [ { x: sourceCenter.x, y: source.y + source.height }, { x: sourceCenter.x, y: target.y } ];
+    }
+
+    if (target.y + target.height < source.y) {
+      return [ { x: sourceCenter.x, y: source.y }, { x: sourceCenter.x, y: target.y + target.height } ];
+    }
+  }
+
+  if (near(sourceCenter.y, targetCenter.y)) {
+    if (source.x + source.width < target.x) {
+      return [ { x: source.x + source.width, y: sourceCenter.y }, { x: target.x, y: sourceCenter.y } ];
+    }
+
+    if (target.x + target.width < source.x) {
+      return [ { x: source.x, y: sourceCenter.y }, { x: target.x + target.width, y: sourceCenter.y } ];
+    }
+  }
+
+  return null;
+}
+
+function straightSegmentBlocked(
+    [ start, end ]: MetricSegment,
+    edge: MetricEdge,
+    shapes: readonly MetricShape[]
+): boolean {
+  return shapes.some(shape => {
+    if (
+      shape.isContainer ||
+      shape.isArtifact ||
+      shape.id === edge.sourceId ||
+      shape.id === edge.targetId
+    ) {
+      return false;
+    }
+
+    const rect = inset(shape, -INTERSECTION_MARGIN);
+
+    return segmentEntersRect(start, end, rect);
+  });
+}
+
+function straightSegmentOverlapsEdge(
+    [ start, end ]: MetricSegment,
+    edge: MetricEdge,
+    edges: readonly MetricEdge[]
+): boolean {
+  const vertical = near(start.x, end.x);
+  const [ min, max ] = vertical
+    ? [ Math.min(start.y, end.y), Math.max(start.y, end.y) ]
+    : [ Math.min(start.x, end.x), Math.max(start.x, end.x) ];
+  const axis = vertical ? start.x : start.y;
+
+  return edges.some(other => other !== edge && toSegments(other.waypoints).some(([ a, b ]) => {
+    if (vertical ? !near(a.x, b.x) || !near(a.x, axis) : !near(a.y, b.y) || !near(a.y, axis)) {
+      return false;
+    }
+
+    const [ otherMin, otherMax ] = vertical
+      ? [ Math.min(a.y, b.y), Math.max(a.y, b.y) ]
+      : [ Math.min(a.x, b.x), Math.max(a.x, b.x) ];
+
+    return Math.min(max, otherMax) - Math.max(min, otherMin) > 1e-6;
+  }));
 }
 
 

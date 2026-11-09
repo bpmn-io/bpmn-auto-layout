@@ -11,6 +11,7 @@ export const METRIC_KEYS = [
   'wrongWayDockings',
   'nonOrthogonalConnections',
   'backtrackingConnections',
+  'avoidableBends',
   'averageEdgeLength',
   'edgeSegmentLengthDeviation',
   'labelShapeOverlaps',
@@ -75,7 +76,8 @@ export function hasBandADefect(metrics: MetricEvaluation): boolean {
     current.detachedDockings !== 0 ||
     current.wrongWayDockings !== 0 ||
     current.nonOrthogonalConnections !== 0 ||
-    current.backtrackingConnections !== 0;
+    current.backtrackingConnections !== 0 ||
+    current.avoidableBends !== 0;
 }
 
 function pick(metrics: MetricAnalysis['metrics']): MetricValues {
@@ -83,7 +85,7 @@ function pick(metrics: MetricAnalysis['metrics']): MetricValues {
     crossings: metrics.crossings, bendCount: metrics.bendCount, overlaps: metrics.overlaps,
     edgeShapeIntersections: metrics.edgeShapeIntersections, detachedDockings: metrics.detachedDockings,
     wrongWayDockings: metrics.wrongWayDockings, nonOrthogonalConnections: metrics.nonOrthogonalConnections,
-    backtrackingConnections: metrics.backtrackingConnections, averageEdgeLength: metrics.averageEdgeLength,
+    backtrackingConnections: metrics.backtrackingConnections, avoidableBends: metrics.avoidableBends, averageEdgeLength: metrics.averageEdgeLength,
     edgeSegmentLengthDeviation: metrics.edgeSegmentLengthDeviation, labelShapeOverlaps: metrics.labelShapeOverlaps,
     labelEdgeOverlaps: metrics.labelEdgeOverlaps, compactness: metrics.compactness,
     gridAlignment: metrics.gridAlignment, branchSymmetry: metrics.branchSymmetry
@@ -95,7 +97,7 @@ function delta(current: MetricValues, baseline: MetricBaseline): MetricValues {
     crossings: current.crossings - (baseline.crossings ?? 0), bendCount: current.bendCount - (baseline.bendCount ?? 0),
     overlaps: current.overlaps - (baseline.overlaps ?? 0), edgeShapeIntersections: current.edgeShapeIntersections - (baseline.edgeShapeIntersections ?? 0),
     detachedDockings: current.detachedDockings - (baseline.detachedDockings ?? 0), wrongWayDockings: current.wrongWayDockings - (baseline.wrongWayDockings ?? 0),
-    nonOrthogonalConnections: current.nonOrthogonalConnections - (baseline.nonOrthogonalConnections ?? 0), backtrackingConnections: current.backtrackingConnections - (baseline.backtrackingConnections ?? 0),
+    nonOrthogonalConnections: current.nonOrthogonalConnections - (baseline.nonOrthogonalConnections ?? 0), backtrackingConnections: current.backtrackingConnections - (baseline.backtrackingConnections ?? 0), avoidableBends: current.avoidableBends - (baseline.avoidableBends ?? 0),
     averageEdgeLength: current.averageEdgeLength - (baseline.averageEdgeLength ?? 0), edgeSegmentLengthDeviation: current.edgeSegmentLengthDeviation - (baseline.edgeSegmentLengthDeviation ?? 0),
     labelShapeOverlaps: current.labelShapeOverlaps - (baseline.labelShapeOverlaps ?? 0), labelEdgeOverlaps: current.labelEdgeOverlaps - (baseline.labelEdgeOverlaps ?? 0),
     compactness: current.compactness - (baseline.compactness ?? 0), gridAlignment: current.gridAlignment - (baseline.gridAlignment ?? 0),

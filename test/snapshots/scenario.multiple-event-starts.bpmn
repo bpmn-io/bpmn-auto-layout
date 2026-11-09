@@ -65,6 +65,10 @@
       <bpmndi:BPMNShape id="BPMNShape_Activity_0upyz71" bpmnElement="Activity_0upyz71">
         <dc:Bounds x="616" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_02qxkun" bpmnElement="Flow_02qxkun">
+        <di:waypoint x="1066" y="120" />
+        <di:waypoint x="1166" y="120" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_06h18wl" bpmnElement="Flow_06h18wl">
         <di:waypoint x="98" y="138" />
         <di:waypoint x="98" y="180" />
@@ -75,19 +79,6 @@
         <di:waypoint x="866" y="120" />
         <di:waypoint x="966" y="120" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_02qxkun" bpmnElement="Flow_02qxkun">
-        <di:waypoint x="1066" y="120" />
-        <di:waypoint x="1166" y="120" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1opxssl" bpmnElement="Flow_1opxssl">
-        <di:waypoint x="116" y="236" />
-        <di:waypoint x="266" y="236" />
-        <di:waypoint x="266" y="160" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1iq5j5f" bpmnElement="Flow_1iq5j5f">
-        <di:waypoint x="316" y="120" />
-        <di:waypoint x="416" y="120" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0qedg64" bpmnElement="Flow_0qedg64">
         <di:waypoint x="516" y="120" />
         <di:waypoint x="616" y="120" />
@@ -95,6 +86,15 @@
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_15h8nze" bpmnElement="Flow_15h8nze">
         <di:waypoint x="716" y="120" />
         <di:waypoint x="816" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1iq5j5f" bpmnElement="Flow_1iq5j5f">
+        <di:waypoint x="316" y="120" />
+        <di:waypoint x="416" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1opxssl" bpmnElement="Flow_1opxssl">
+        <di:waypoint x="116" y="236" />
+        <di:waypoint x="266" y="236" />
+        <di:waypoint x="266" y="160" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

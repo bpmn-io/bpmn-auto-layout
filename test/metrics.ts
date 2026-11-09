@@ -17,6 +17,7 @@ type MetricKey =
   | 'wrongWayDockings'
   | 'nonOrthogonalConnections'
   | 'backtrackingConnections'
+  | 'avoidableBends'
   | 'averageEdgeLength'
   | 'edgeSegmentLengthDeviation'
   | 'labelShapeOverlaps'
@@ -52,6 +53,7 @@ const METRIC_KEYS: readonly MetricKey[] = [
   'wrongWayDockings',
   'nonOrthogonalConnections',
   'backtrackingConnections',
+  'avoidableBends',
   'averageEdgeLength',
   'edgeSegmentLengthDeviation',
   'labelShapeOverlaps',
@@ -143,7 +145,8 @@ export async function run(): Promise<void> {
           `detachedDockings=${metrics.detachedDockings}, ` +
           `wrongWayDockings=${metrics.wrongWayDockings}, ` +
           `nonOrthogonalConnections=${metrics.nonOrthogonalConnections}, ` +
-          `backtrackingConnections=${metrics.backtrackingConnections}`;
+          `backtrackingConnections=${metrics.backtrackingConnections}, ` +
+          `avoidableBends=${metrics.avoidableBends}`;
       });
 
     if (defects.length) {
@@ -260,6 +263,7 @@ function pickMetricValues(metrics: LayoutMetrics): MetricValues {
     wrongWayDockings: metrics.wrongWayDockings,
     nonOrthogonalConnections: metrics.nonOrthogonalConnections,
     backtrackingConnections: metrics.backtrackingConnections,
+    avoidableBends: metrics.avoidableBends,
     averageEdgeLength: metrics.averageEdgeLength,
     edgeSegmentLengthDeviation: metrics.edgeSegmentLengthDeviation,
     labelShapeOverlaps: metrics.labelShapeOverlaps,
@@ -284,6 +288,7 @@ function createMetricRow(
     wrongWayDockings: value('wrongWayDockings'),
     nonOrthogonalConnections: value('nonOrthogonalConnections'),
     backtrackingConnections: value('backtrackingConnections'),
+    avoidableBends: value('avoidableBends'),
     averageEdgeLength: value('averageEdgeLength'),
     edgeSegmentLengthDeviation: value('edgeSegmentLengthDeviation'),
     labelShapeOverlaps: value('labelShapeOverlaps'),
@@ -300,7 +305,8 @@ function hasBandADefect(metrics: MetricValues): boolean {
     metrics.detachedDockings !== 0 ||
     metrics.wrongWayDockings !== 0 ||
     metrics.nonOrthogonalConnections !== 0 ||
-    metrics.backtrackingConnections !== 0;
+    metrics.backtrackingConnections !== 0 ||
+    metrics.avoidableBends !== 0;
 }
 
 function selectFixtures(

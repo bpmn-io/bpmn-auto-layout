@@ -38,6 +38,7 @@ type MetricValues = {
   wrongWayDockings: number;
   nonOrthogonalConnections: number;
   backtrackingConnections: number;
+  avoidableBends: number;
   averageEdgeLength: number;
   edgeSegmentLengthDeviation: number;
   labelShapeOverlaps: number;
@@ -540,6 +541,7 @@ function calculateMetricDelta(
       current.nonOrthogonalConnections - baseline.nonOrthogonalConnections,
     backtrackingConnections:
       current.backtrackingConnections - baseline.backtrackingConnections,
+    avoidableBends: current.avoidableBends - baseline.avoidableBends,
     averageEdgeLength: current.averageEdgeLength - baseline.averageEdgeLength,
     edgeSegmentLengthDeviation:
       current.edgeSegmentLengthDeviation - baseline.edgeSegmentLengthDeviation,
@@ -588,6 +590,7 @@ function isMetricValues(value: unknown): value is MetricValues {
     hasNumberProperty(value, 'wrongWayDockings') &&
     hasNumberProperty(value, 'nonOrthogonalConnections') &&
     hasNumberProperty(value, 'backtrackingConnections') &&
+    hasNumberProperty(value, 'avoidableBends') &&
     hasNumberProperty(value, 'averageEdgeLength') &&
     hasNumberProperty(value, 'edgeSegmentLengthDeviation') &&
     hasNumberProperty(value, 'labelShapeOverlaps') &&

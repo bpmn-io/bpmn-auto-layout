@@ -74,6 +74,10 @@
         <di:waypoint x="716" y="120" />
         <di:waypoint x="816" y="120" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0xzgrfa" bpmnElement="Flow_0xzgrfa">
+        <di:waypoint x="716" y="280" />
+        <di:waypoint x="816" y="280" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1g8zv0u" bpmnElement="Flow_1g8zv0u">
         <di:waypoint x="516" y="120" />
         <di:waypoint x="566" y="120" />
@@ -82,10 +86,6 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="572" y="193" width="18" height="14" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0xzgrfa" bpmnElement="Flow_0xzgrfa">
-        <di:waypoint x="716" y="280" />
-        <di:waypoint x="816" y="280" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

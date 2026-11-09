@@ -287,6 +287,14 @@ If there occurs an error while retrieving the payment, a [BPMN Error event]() is
           <dc:Bounds x="789" y="539" width="58" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_070qjl9" bpmnElement="Flow_070qjl9">
+        <di:waypoint x="1364" y="476" />
+        <di:waypoint x="1464" y="476" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0dxojuw" bpmnElement="Flow_0dxojuw">
+        <di:waypoint x="1564" y="476" />
+        <di:waypoint x="1664" y="476" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1cgm930" bpmnElement="Flow_1cgm930">
         <di:waypoint x="628" y="476" />
         <di:waypoint x="728" y="476" />
@@ -294,14 +302,6 @@ If there occurs an error while retrieving the payment, a [BPMN Error event]() is
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1oumpab" bpmnElement="Flow_1oumpab">
         <di:waypoint x="828" y="476" />
         <di:waypoint x="1264" y="476" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0dxojuw" bpmnElement="Flow_0dxojuw">
-        <di:waypoint x="1564" y="476" />
-        <di:waypoint x="1664" y="476" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_070qjl9" bpmnElement="Flow_070qjl9">
-        <di:waypoint x="1364" y="476" />
-        <di:waypoint x="1464" y="476" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0sg5i7z" bpmnElement="Flow_0sg5i7z">
         <di:waypoint x="1028" y="636" />

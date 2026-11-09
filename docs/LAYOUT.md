@@ -159,18 +159,28 @@ spine is also marked straight before applying the ordinary default-flow
 tie-breaker. Independently originating paths therefore merge into the main
 narrative without forcing their rejoining branch into an outer band.
 
-For an inclusive split, the initial primary edge is a candidate rather than a
-permanent visual decision. Other splits, including exclusive and parallel
-gateways, keep their semantic primary edge within a process; only the
-collaboration replay below reconsiders them.
+The initial primary edge of every gateway split, and of any other split whose
+alternatives reconverge, is a candidate rather than a permanent visual
+decision; all gateway types receive the same treatment.
 The layout replays each eligible outgoing edge in an isolated candidate,
 rebuilding semantic policy, ranks, placement, and routing. Decisions are
-visited by gateway rank, then gateway ID, and their edges by ID. Each decision
-ranks all evaluated options, including the current edge, by hard defects, then
-geometry score, then footprint, then edge ID; options whose non-container
-footprint exceeds the smallest option's by more than 10% are excluded. The
-replay uses at most 16 candidates per scope. Thus neither declaration order nor
-a default-flow preference retains an inferior complete geometry.
+visited by gateway rank, then gateway ID, and their edges by ID. Edges are
+replayed in a canonical order, so XML declaration order does not decide which
+option is evaluated or kept. Each decision ranks all evaluated options,
+including the current edge:
+
+1. options with the fewest visual defects (hard defects, feedback approach
+   defects, shared flow segments, then crossings) remain;
+2. among them, an option at least as good in semantic spine-load balance and
+   bends, and strictly better in one, dominates; dominated options are dropped;
+3. the remaining options are ordered by footprint, then the full geometry
+   score, then edge ID.
+
+The replay uses at most 16 candidates per scope. Thus neither declaration order
+nor a default-flow preference retains an inferior complete geometry. When two
+branches are semantically equivalent, such as a work branch and a direct skip
+to the same join, geometry rather than declaration order decides which stays on
+the spine.
 
 When unobstructed, a spine edge is one horizontal segment from the source's
 right center to the target's left center.
@@ -395,6 +405,9 @@ geometry.
 
 Ports follow semantics:
 
+- a forward flow whose source and target centers align vertically takes the
+  straight segment between their facing sides whenever it is clear, before any
+  branch, cross-band, or detour template is tried;
 - same-band forward flows leave right and enter left;
 - cross-band gateway branches leave through the top or bottom;
 - joins may enter vertically;
@@ -467,8 +480,12 @@ candidate. Full layout routing and selected-flow rerouting use the same route
 executor; their only difference is the initial set of already allocated edges.
 
 Shared endpoints, endpoint touches, and intentional shared endpoint channels
-are not proper crossings. Channels may be shared regardless of whether
-connections enter or leave their common endpoint.
+are not proper crossings. Forward sequence flows may share a line only as a
+short endpoint stub: first segments fanning out of the same docking point, or
+final segments merging into the same docking point, reaching at most two layout
+gaps (the adjacent row or column). Any other same-direction collinear overlap
+between sequence flows is a shared flow segment, which candidate scoring ranks
+as a visual defect before crossings.
 
 Feedback continuations from an intermediate catch event first attempt a
 source-facing horizontal rejoin when their gateway target is upstream and the
@@ -479,7 +496,8 @@ its return target prefers an upper channel; a source below prefers a lower
 channel. Exposure to the shape-field boundary then wins before footprint,
 bends, and route length. East lead-ins remain available when the direct
 vertical dock is blocked. Feedback edges returning to the same target
-may share their outer and target channels. When one region returns to multiple
+may share their outer and target channels without counting as shared flow
+segments. When one region returns to multiple
 spine ancestors, returns to the owning split share the nearest clear channel
 above that split. Returns to upstream ancestors use collision-separated
 channels below the feedback region.
@@ -517,12 +535,14 @@ are compared lexicographically:
 4. non-orthogonal or backtracking routes;
 5. opposing collinear edge overlaps;
 6. feedback target-approach defects;
-7. crossings;
-8. unequal non-spine shape load above and below the semantic spine;
-9. footprint area;
-10. bends;
-11. route length plus node displacement;
-12. total node displacement.
+7. shared flow segments;
+8. crossings;
+9. unequal non-spine shape load above and below the semantic spine;
+10. expanded-container footprint area;
+11. footprint area;
+12. bends;
+13. route length plus node displacement;
+14. total node displacement.
 
 A candidate is rejected if any hard-defect count exceeds the baseline. Mirror
 search additionally requires improved non-spine load balance. Alignment
@@ -798,5 +818,6 @@ For an intentional behavior change:
 3. update this document when the rule or mechanism changes.
 
 Snapshots record exact geometry; metrics expose quality trends. Wrong-way
-docking and non-orthogonal connections must remain zero across the fixture
-corpus. Review visual changes before accepting them.
+docking, non-orthogonal connections, and avoidable bends (a bent sequence flow
+whose aligned endpoints have a clear straight segment) must remain zero across
+the fixture corpus. Review visual changes before accepting them.

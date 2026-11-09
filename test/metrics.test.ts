@@ -139,6 +139,38 @@ describe('Layout metrics', function(this: TimedTestContext) {
     assert.strictEqual(association.backtrackingConnections, 0);
   });
 
+  it('should count bent sequence flows that have a clear straight alternative', async function() {
+    const detour: Waypoint[] = [
+      [ 200, 140 ],
+      [ 250, 140 ],
+      [ 250, 90 ],
+      [ 300, 90 ]
+    ];
+    const straight = await computeMetrics(metricFixture([
+      [ 200, 140 ],
+      [ 300, 140 ]
+    ]));
+    const avoidable = await computeMetrics(metricFixture(detour));
+    const blocked = await computeMetrics(metricFixture(
+      detour,
+      '<bpmn:task id="Blocker" />',
+      '<bpmndi:BPMNShape id="Blocker_di" bpmnElement="Blocker"><dc:Bounds x="230" y="120" width="40" height="40" /></bpmndi:BPMNShape>'
+    ));
+    const overlapping = await computeMetrics(metricFixture(
+      detour,
+      '<bpmn:sequenceFlow id="Other" sourceRef="Source" targetRef="Target" />',
+      '<bpmndi:BPMNEdge id="Other_di" bpmnElement="Other"><di:waypoint x="220" y="140" /><di:waypoint x="280" y="140" /></bpmndi:BPMNEdge>'
+    ));
+    const association = await computeMetrics(metricFixture(detour)
+      .replaceAll('bpmn:sequenceFlow', 'bpmn:association'));
+
+    assert.strictEqual(straight.avoidableBends, 0);
+    assert.strictEqual(avoidable.avoidableBends, 1);
+    assert.strictEqual(blocked.avoidableBends, 0);
+    assert.strictEqual(overlapping.avoidableBends, 0);
+    assert.strictEqual(association.avoidableBends, 0);
+  });
+
   it('should exclude artifacts from hard geometry defects', async function() {
     const metrics = await computeMetrics(metricFixture(
       [

@@ -389,6 +389,7 @@ function createReportHtml(manifest: {
         'wrongWayDockings',
         'nonOrthogonalConnections',
         'backtrackingConnections',
+        'avoidableBends',
       ]);
       fixture.textContent = manifest.fixture;
       for (const report of manifest.reports) {

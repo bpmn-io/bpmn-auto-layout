@@ -23,7 +23,7 @@ import type { PlacementCandidate } from '../optimization/PlacementCandidate.js';
 import type { LayoutScore } from '../optimization/LayoutScoring.js';
 
 const MAX_PRIMARY_PATH_CANDIDATES = 16;
-const MAX_FOOTPRINT_GROWTH = 1.1;
+const VISUAL_DEFECT_COUNT = 8;
 
 type FlowNode = ModdleElement<BpmnFlowNode>;
 type FlowEdge = ModdleElement<BpmnSequenceFlow> & {
@@ -72,21 +72,21 @@ export function optimizePrimaryPaths(
   const overrides = new Map(context.options.primaryEdgeOverrides);
   let evaluated = 0;
 
-  for (const decision of collectPrimaryPathDecisions(policy, ranks)) {
+  for (const decision of collectPrimaryPathDecisions(policy, ranks, true)) {
     if (evaluated >= MAX_PRIMARY_PATH_CANDIDATES) {
       break;
     }
 
-    const options: PrimaryPathOption[] = decision.current
-      ? [ { edge: decision.current, result: current } ]
-      : [];
+    // a caller (the collaboration replay) already decided this gateway
+    if (context.options.primaryEdgeOverrides.has(decision.gateway)) {
+      continue;
+    }
+
+    const options: PrimaryPathOption[] = [];
 
     for (const edge of decision.candidates) {
-      if (
-        edge === decision.current ||
-        evaluated >= MAX_PRIMARY_PATH_CANDIDATES
-      ) {
-        continue;
+      if (evaluated >= MAX_PRIMARY_PATH_CANDIDATES) {
+        break;
       }
 
       const candidate = evaluatePrimaryPathCandidate(
@@ -111,10 +111,6 @@ export function optimizePrimaryPaths(
     }
 
     for (const option of options) {
-      if (option.result === current) {
-        continue;
-      }
-
       context.options.primaryPathDiagnostics.push({
         gatewayId: decision.gateway.id,
         edgeId: option.edge.id,
@@ -127,19 +123,8 @@ export function optimizePrimaryPaths(
       });
     }
 
-    const best = winner.result;
-
-    if (best === current) {
-      continue;
-    }
-
-    const selected = selectedPrimaryEdge(best.policy, decision.gateway);
-
-    if (selected) {
-      overrides.set(decision.gateway, selected);
-    }
-
-    current = best;
+    overrides.set(decision.gateway, winner.edge);
+    current = winner.result;
   }
 
   if (current.candidate !== baseline) {
@@ -308,29 +293,54 @@ function evaluatePrimaryPathCandidate(
 
 /**
  * Ranks every option of one decision, including the current selection, so the
- * result does not depend on which edge XML order selected first. Hard defects
- * rank first, sprawling options are excluded, and edge IDs break exact ties.
+ * result does not depend on which edge XML order selected first. Visual defects
+ * (hard defects, feedback approaches, shared flow segments, crossings) rank
+ * first. Among the options
+ * with the fewest visual defects, an option at least as good in both spine
+ * balance and bends, and better in one, dominates. Footprint, then the
+ * remaining score, then edge IDs decide among undominated options.
  */
 function selectPrimaryPathOption(
     options: PrimaryPathOption[]
 ): PrimaryPathOption | null {
-  if (!options.length) {
+  const visualDefects = (option: PrimaryPathOption): number[] => {
+    return option.result.score.vector.slice(0, VISUAL_DEFECT_COUNT);
+  };
+  const [ fewestDefects ] = options
+    .map(visualDefects)
+    .sort(compareScores);
+
+  if (!fewestDefects) {
     return null;
   }
 
-  const minFootprint = Math.min(...options.map(option => {
-    return option.result.score.footprint;
-  }));
-  const compact = options.filter(option => {
-    return option.result.score.footprint <= minFootprint * MAX_FOOTPRINT_GROWTH;
+  const clean = options.filter(option => {
+    return compareScores(visualDefects(option), fewestDefects) === 0;
+  });
+  const undominated = clean.filter(option => {
+    return !clean.some(other => dominates(other, option));
   });
 
-  return [ ...compact ].sort((a, b) => {
-    return compareScores(a.result.score.hardDefects, b.result.score.hardDefects) ||
-      compareScores(a.result.score.vector, b.result.score.vector) ||
-      a.result.score.footprint - b.result.score.footprint ||
+  return [ ...undominated ].sort((a, b) => {
+    const scoreA = a.result.score;
+    const scoreB = b.result.score;
+
+    return scoreA.footprint - scoreB.footprint ||
+      compareScores(scoreA.vector, scoreB.vector) ||
       compareIds(a.edge, b.edge);
   })[0] || null;
+}
+
+function dominates(a: PrimaryPathOption, b: PrimaryPathOption): boolean {
+  const scoreA = a.result.score;
+  const scoreB = b.result.score;
+
+  return scoreA.spineLoadImbalance <= scoreB.spineLoadImbalance &&
+    scoreA.bends <= scoreB.bends &&
+    (
+      scoreA.spineLoadImbalance < scoreB.spineLoadImbalance ||
+      scoreA.bends < scoreB.bends
+    );
 }
 
 function compareIds(a: BpmnElement, b: BpmnElement): number {

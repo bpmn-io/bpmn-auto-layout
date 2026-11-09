@@ -66,14 +66,14 @@
       <bpmndi:BPMNShape id="BPMNShape_Activity_1hq51ui" bpmnElement="Activity_1hq51ui">
         <dc:Bounds x="150" y="640" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_120bgee" bpmnElement="Flow_120bgee">
-        <di:waypoint x="186" y="200" />
-        <di:waypoint x="318" y="200" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0rqivyi" bpmnElement="Flow_0rqivyi">
         <di:waypoint x="418" y="200" />
         <di:waypoint x="568" y="200" />
         <di:waypoint x="568" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_120bgee" bpmnElement="Flow_120bgee">
+        <di:waypoint x="186" y="200" />
+        <di:waypoint x="318" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1k3766n" bpmnElement="Flow_1k3766n">
         <di:waypoint x="618" y="440" />

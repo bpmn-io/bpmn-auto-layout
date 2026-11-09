@@ -33,13 +33,13 @@
       <bpmndi:BPMNShape id="BPMNShape_TextAnnotation_1nm14zz" bpmnElement="TextAnnotation_1nm14zz">
         <dc:Bounds x="196" y="80" width="140" height="40" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1jvev25" bpmnElement="Flow_1jvev25">
-        <di:waypoint x="116" y="200" />
-        <di:waypoint x="216" y="200" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1ck5tnc" bpmnElement="Flow_1ck5tnc">
         <di:waypoint x="316" y="200" />
         <di:waypoint x="416" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1jvev25" bpmnElement="Flow_1jvev25">
+        <di:waypoint x="116" y="200" />
+        <di:waypoint x="216" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Association_1336n92" bpmnElement="Association_1336n92">
         <di:waypoint x="266" y="160" />

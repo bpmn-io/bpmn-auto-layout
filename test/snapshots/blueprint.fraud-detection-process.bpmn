@@ -264,16 +264,16 @@
         <di:waypoint x="666" y="365" />
         <di:waypoint x="766" y="365" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1s134oz" bpmnElement="Flow_1s134oz">
-        <di:waypoint x="466" y="365" />
-        <di:waypoint x="566" y="365" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1dqcrtw" bpmnElement="Flow_1dqcrtw">
         <di:waypoint x="1632" y="365" />
         <di:waypoint x="1732" y="365" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1669" y="343" width="27" height="14" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1s134oz" bpmnElement="Flow_1s134oz">
+        <di:waypoint x="466" y="365" />
+        <di:waypoint x="566" y="365" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0udscr6" bpmnElement="Flow_0udscr6">
         <di:waypoint x="1024" y="118" />

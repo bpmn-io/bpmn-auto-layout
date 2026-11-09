@@ -1,5 +1,6 @@
 import { is } from '../../../di/DiUtil.js';
 import { isArtifact } from '../../bpmn/Predicates.js';
+import { HORIZONTAL_GAP, VERTICAL_GAP } from '../../Constants.js';
 import {
   collinearOverlap,
   getShapeExtents,
@@ -90,6 +91,7 @@ export function scorePlacementCandidate(
     candidate.layout.shapes,
     policy
   );
+  const sharedFlowSegments = countSharedFlowSegments(edges, policy);
   const crossings = countCrossings(edges);
   const spineImbalance = measureSpineLoadImbalance(shapes, policy);
   const extents = getShapeExtents(shapes);
@@ -119,6 +121,7 @@ export function scorePlacementCandidate(
     vector: [
       ...hardDefects,
       feedbackApproachDefects,
+      sharedFlowSegments,
       crossings,
       spineImbalance,
       containerFootprint,
@@ -207,6 +210,72 @@ function measureContainerFootprint(layout: LayoutState): number {
   }
 
   return footprint;
+}
+
+/**
+ * Counts same-direction overlaps between sequence flows. First segments that
+ * fan out of the same docking point, and final segments that merge into the
+ * same docking point, may share a stub reaching at most the adjacent row or
+ * column (two layout gaps). Feedback returns to the same target may share
+ * their channels.
+ */
+function countSharedFlowSegments(
+    edges: RoutedEdge[],
+    policy: SemanticPolicy
+): number {
+  const flows = edges.filter(edge => is(edge.element, 'bpmn:SequenceFlow'));
+  let shared = 0;
+
+  for (let left = 0; left < flows.length; left++) {
+    for (let right = left + 1; right < flows.length; right++) {
+      if (
+        policy.backEdges.has(flows[left].element) &&
+        policy.backEdges.has(flows[right].element) &&
+        flows[left].element.targetRef === flows[right].element.targetRef
+      ) {
+        continue;
+      }
+
+      const leftSegments = toSegments(flows[left].points);
+      const rightSegments = toSegments(flows[right].points);
+
+      leftSegments.forEach(([ a, b ], leftIndex) => {
+        rightSegments.forEach(([ c, d ], rightIndex) => {
+          const sameDirection =
+            (b.x - a.x) * (d.x - c.x) +
+            (b.y - a.y) * (d.y - c.y) > 0;
+
+          if (!sameDirection || !collinearOverlap(a, b, c, d)) {
+            return;
+          }
+
+          const shortStub =
+            overlapLength(a, b, c, d) <= 2 * (a.x === b.x ? VERTICAL_GAP : HORIZONTAL_GAP);
+          const mergingEnd =
+            leftIndex === leftSegments.length - 1 &&
+            rightIndex === rightSegments.length - 1 &&
+            b.x === d.x && b.y === d.y;
+          const splittingStart =
+            leftIndex === 0 &&
+            rightIndex === 0 &&
+            a.x === c.x && a.y === c.y;
+
+          if (!shortStub || !(mergingEnd || splittingStart)) {
+            shared++;
+          }
+        });
+      });
+    }
+  }
+
+  return shared;
+}
+
+function overlapLength(a: Waypoint, b: Waypoint, c: Waypoint, d: Waypoint): number {
+  const axis = a.x === b.x ? 'y' : 'x';
+
+  return Math.min(Math.max(a[axis], b[axis]), Math.max(c[axis], d[axis])) -
+    Math.max(Math.min(a[axis], b[axis]), Math.min(c[axis], d[axis]));
 }
 
 function countOpposingEdgeOverlaps(

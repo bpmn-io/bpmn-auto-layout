@@ -200,13 +200,13 @@ The communication agent also wraps all outgoing communication to keep it consist
       <bpmndi:BPMNShape id="BPMNShape_TextAnnotation_1id1jzh" bpmnElement="TextAnnotation_1id1jzh">
         <dc:Bounds x="379" y="896" width="140" height="62" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0t3eedz" bpmnElement="Flow_0t3eedz">
-        <di:waypoint x="116" y="558" />
-        <di:waypoint x="216" y="558" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0hi0b0d" bpmnElement="Flow_0hi0b0d">
         <di:waypoint x="707" y="558" />
         <di:waypoint x="807" y="558" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0t3eedz" bpmnElement="Flow_0t3eedz">
+        <di:waypoint x="116" y="558" />
+        <di:waypoint x="216" y="558" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Association_1a7z278" bpmnElement="Association_1a7z278">
         <di:waypoint x="462" y="260" />

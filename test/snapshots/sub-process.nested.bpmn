@@ -49,13 +49,13 @@
       <bpmndi:BPMNShape id="BPMNShape_EndEvent_0dsko3k" bpmnElement="EndEvent_0dsko3k">
         <dc:Bounds x="1120" y="182" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_1qik4c5" bpmnElement="SequenceFlow_1qik4c5">
-        <di:waypoint x="116" y="200" />
-        <di:waypoint x="216" y="200" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_0by4iku" bpmnElement="SequenceFlow_0by4iku">
         <di:waypoint x="1020" y="200" />
         <di:waypoint x="1120" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_1qik4c5" bpmnElement="SequenceFlow_1qik4c5">
+        <di:waypoint x="116" y="200" />
+        <di:waypoint x="216" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_SubProcess_0ozfbhq" bpmnElement="SubProcess_0ozfbhq" isExpanded="true">
         <dc:Bounds x="392" y="120" width="452" height="160" />
@@ -66,13 +66,13 @@
       <bpmndi:BPMNShape id="BPMNShape_EndEvent_1iml96w" bpmnElement="EndEvent_1iml96w">
         <dc:Bounds x="944" y="182" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_0rs96y6" bpmnElement="SequenceFlow_0rs96y6">
-        <di:waypoint x="292" y="200" />
-        <di:waypoint x="392" y="200" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_07r8z4e" bpmnElement="SequenceFlow_07r8z4e">
         <di:waypoint x="844" y="200" />
         <di:waypoint x="944" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_0rs96y6" bpmnElement="SequenceFlow_0rs96y6">
+        <di:waypoint x="292" y="200" />
+        <di:waypoint x="392" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_StartEvent_0spidcu" bpmnElement="StartEvent_0spidcu">
         <dc:Bounds x="432" y="182" width="36" height="36" />

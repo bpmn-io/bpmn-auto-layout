@@ -122,13 +122,13 @@
         <dc:Bounds x="416" y="255" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_IT" bpmnElement="IT">
-        <dc:Bounds x="566" y="240" width="100" height="80" />
+        <dc:Bounds x="566" y="400" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Payroll" bpmnElement="Payroll">
         <dc:Bounds x="566" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Desk" bpmnElement="Desk">
-        <dc:Bounds x="566" y="400" width="100" height="80" />
+        <dc:Bounds x="566" y="240" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Join" bpmnElement="Join" isMarkerVisible="true">
         <dc:Bounds x="766" y="255" width="50" height="50" />
@@ -180,11 +180,7 @@
         <di:waypoint x="316" y="280" />
         <di:waypoint x="416" y="280" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_p_it" bpmnElement="p_it">
-        <di:waypoint x="466" y="280" />
-        <di:waypoint x="566" y="280" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_it_out" bpmnElement="it_out">
+      <bpmndi:BPMNEdge id="BPMNEdge_fac_out" bpmnElement="fac_out">
         <di:waypoint x="666" y="280" />
         <di:waypoint x="766" y="280" />
       </bpmndi:BPMNEdge>
@@ -195,6 +191,10 @@
       <bpmndi:BPMNEdge id="BPMNEdge_j2" bpmnElement="j2">
         <di:waypoint x="1016" y="280" />
         <di:waypoint x="1452" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_p_fac" bpmnElement="p_fac">
+        <di:waypoint x="466" y="280" />
+        <di:waypoint x="566" y="280" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_t_none" bpmnElement="t_none">
         <di:waypoint x="1502" y="280" />
@@ -212,7 +212,7 @@
         <di:waypoint x="441" y="120" />
         <di:waypoint x="566" y="120" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_p_fac" bpmnElement="p_fac">
+      <bpmndi:BPMNEdge id="BPMNEdge_p_it" bpmnElement="p_it">
         <di:waypoint x="441" y="305" />
         <di:waypoint x="441" y="440" />
         <di:waypoint x="566" y="440" />
@@ -238,10 +238,14 @@
         <di:waypoint x="791" y="120" />
         <di:waypoint x="791" y="255" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_fac_out" bpmnElement="fac_out">
+      <bpmndi:BPMNEdge id="BPMNEdge_it_out" bpmnElement="it_out">
         <di:waypoint x="666" y="440" />
         <di:waypoint x="791" y="440" />
         <di:waypoint x="791" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_ns2" bpmnElement="ns2">
+        <di:waypoint x="1216" y="440" />
+        <di:waypoint x="1316" y="440" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_tc" bpmnElement="tc">
         <di:waypoint x="1702" y="440" />
@@ -252,10 +256,6 @@
         <di:waypoint x="1702" y="120" />
         <di:waypoint x="1827" y="120" />
         <di:waypoint x="1827" y="255" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_ns2" bpmnElement="ns2">
-        <di:waypoint x="1216" y="440" />
-        <di:waypoint x="1316" y="440" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_ns1" bpmnElement="ns1">
         <di:waypoint x="966" y="338" />

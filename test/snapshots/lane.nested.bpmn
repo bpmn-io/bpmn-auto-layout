@@ -75,14 +75,14 @@
         <di:waypoint x="186" y="260" />
         <di:waypoint x="286" y="260" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0zyf444" bpmnElement="Flow_0zyf444">
+        <di:waypoint x="586" y="500" />
+        <di:waypoint x="686" y="500" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1l04nek" bpmnElement="Flow_1l04nek">
         <di:waypoint x="386" y="260" />
         <di:waypoint x="536" y="260" />
         <di:waypoint x="536" y="460" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0zyf444" bpmnElement="Flow_0zyf444">
-        <di:waypoint x="586" y="500" />
-        <di:waypoint x="686" y="500" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

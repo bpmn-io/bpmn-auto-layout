@@ -38,6 +38,33 @@ describe('SequenceFlowRouting', function() {
     ]);
   });
 
+  it('should route a vertically aligned branch straight despite narrower source', function() {
+    const source = element('Source');
+    const target = element('Target');
+    const other = element('Other');
+    const flow = sequenceFlow(source, target);
+    const sourceBounds = { x: 25, y: 0, width: 50, height: 50 };
+    const targetBounds = { x: 0, y: 160, width: 100, height: 80 };
+
+    sequenceFlow(source, other);
+
+    assert.deepStrictEqual(routeConnection(
+      flow,
+      sourceBounds,
+      targetBounds,
+      shapes(source, sourceBounds, target, targetBounds),
+      [],
+      {
+        ...policy(flow, source, target),
+        bands: new Map([ [ source, 0 ], [ target, 1 ] ]),
+        straightEdges: new Set<Connection>()
+      }
+    ), [
+      { x: 50, y: 50 },
+      { x: 50, y: 160 }
+    ]);
+  });
+
   it('should prefer an orthogonal cross-band join', function() {
     const source = element('Source');
     const target = element('Target');

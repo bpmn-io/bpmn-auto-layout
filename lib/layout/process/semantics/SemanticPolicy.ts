@@ -108,11 +108,14 @@ const EDGE_PRIORITY = {
 export function createSemanticPolicy(
     scope: BpmnElement,
     records: FlowRecord[],
-    graphEdges: FlowEdge[],
+    declaredGraphEdges: FlowEdge[],
     boundaryEdges: BoundaryEdge[],
     allRecords: LayoutRecord[],
     primaryEdgeOverrides: Map<BpmnElement, BpmnElement> = new Map()
 ): SemanticPolicy {
+
+  // flow declaration order must not drive layout; IDs only break exact ties
+  const graphEdges = [ ...declaredGraphEdges ].sort(compareIds);
   const {
     allElementsDocumentIndex,
     edgeOrder,
@@ -610,8 +613,7 @@ function shortestFlowPath(
 
   while (pending.length) {
     const node = getRequired(pending.shift());
-    const edges = [ ...(outgoing.get(node) || []) ]
-      .sort((a, b) => (edgeOrder.get(a) ?? 0) - (edgeOrder.get(b) ?? 0));
+    const edges = [ ...(outgoing.get(node) || []) ].sort(compareIds);
 
     for (const edge of edges) {
       if (visited.has(edge.targetRef)) {
@@ -1333,7 +1335,7 @@ function preferFeedbackStraightEdges(
         getRequired(branchDepths.get(a)) - getRequired(branchDepths.get(b));
 
       return (hasLocalReturn ? depthDifference : -depthDifference) ||
-        (edgeOrder.get(a) ?? 0) - (edgeOrder.get(b) ?? 0);
+        compareIds(a, b);
     })[0];
 
     candidates.forEach(edge => straightEdges.delete(edge));
@@ -1416,7 +1418,7 @@ function selectPrimaryEdge(
     : preferred;
 
   return preferred.find(edge => edge === defaultEdge) ||
-    [ ...continuing ].sort((a, b) => (edgeOrder.get(a) ?? 0) - (edgeOrder.get(b) ?? 0))[0] || null;
+    [ ...continuing ].sort(compareIds)[0] || null;
 }
 
 function isFlowEdgeOverride(

@@ -202,19 +202,9 @@
       <bpmndi:BPMNShape id="BPMNShape_TextAnnotation_02rliy5" bpmnElement="TextAnnotation_02rliy5">
         <dc:Bounds x="1636" y="420" width="220" height="48" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1vaffxg" bpmnElement="Flow_1vaffxg">
-        <di:waypoint x="496" y="840" />
-        <di:waypoint x="596" y="840" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0od82be" bpmnElement="Flow_0od82be">
-        <di:waypoint x="696" y="840" />
-        <di:waypoint x="846" y="840" />
-        <di:waypoint x="846" y="640" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0mbdt0u" bpmnElement="Flow_0mbdt0u">
-        <di:waypoint x="896" y="600" />
-        <di:waypoint x="1021" y="600" />
-        <di:waypoint x="1021" y="225" />
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_02funv0" bpmnElement="Flow_02funv0">
+        <di:waypoint x="1796" y="200" />
+        <di:waypoint x="1896" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_07hh01v" bpmnElement="Flow_07hh01v">
         <di:waypoint x="1021" y="175" />
@@ -225,13 +215,23 @@
           <dc:Bounds x="1253" y="118" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_02funv0" bpmnElement="Flow_02funv0">
-        <di:waypoint x="1796" y="200" />
-        <di:waypoint x="1896" y="200" />
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0mbdt0u" bpmnElement="Flow_0mbdt0u">
+        <di:waypoint x="896" y="600" />
+        <di:waypoint x="1021" y="600" />
+        <di:waypoint x="1021" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0od82be" bpmnElement="Flow_0od82be">
+        <di:waypoint x="696" y="840" />
+        <di:waypoint x="846" y="840" />
+        <di:waypoint x="846" y="640" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_185jnzm" bpmnElement="Flow_185jnzm">
         <di:waypoint x="1571" y="200" />
         <di:waypoint x="1696" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1vaffxg" bpmnElement="Flow_1vaffxg">
+        <di:waypoint x="496" y="840" />
+        <di:waypoint x="596" y="840" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0zibli6" bpmnElement="Flow_0zibli6">
         <di:waypoint x="1396" y="200" />
@@ -259,13 +259,13 @@
         <di:waypoint x="1796" y="360" />
         <di:waypoint x="1896" y="360" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0tqbv24" bpmnElement="Flow_0tqbv24">
-        <di:waypoint x="1246" y="200" />
-        <di:waypoint x="1346" y="200" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0j33fwr" bpmnElement="Flow_0j33fwr">
         <di:waypoint x="1596" y="360" />
         <di:waypoint x="1696" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0tqbv24" bpmnElement="Flow_0tqbv24">
+        <di:waypoint x="1246" y="200" />
+        <di:waypoint x="1346" y="200" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Association_expense_intro" bpmnElement="Association_expense_intro">
         <di:waypoint x="460" y="840" />

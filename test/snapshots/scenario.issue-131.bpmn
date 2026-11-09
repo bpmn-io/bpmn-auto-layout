@@ -187,9 +187,28 @@
         <di:waypoint x="116" y="120" />
         <di:waypoint x="216" y="120" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_13" bpmnElement="sequenceFlow_13">
+        <di:waypoint x="641" y="120" />
+        <di:waypoint x="766" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="691" y="98" width="25" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_17" bpmnElement="sequenceFlow_17">
+        <di:waypoint x="1566" y="120" />
+        <di:waypoint x="1666" y="120" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_2" bpmnElement="sequenceFlow_2">
         <di:waypoint x="266" y="120" />
         <di:waypoint x="366" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_20" bpmnElement="sequenceFlow_20">
+        <di:waypoint x="1716" y="120" />
+        <di:waypoint x="1816" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_21" bpmnElement="sequenceFlow_21">
+        <di:waypoint x="1916" y="120" />
+        <di:waypoint x="2016" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_3" bpmnElement="sequenceFlow_3">
         <di:waypoint x="466" y="120" />
@@ -207,24 +226,12 @@
         <di:waypoint x="2116" y="120" />
         <di:waypoint x="2216" y="120" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_13" bpmnElement="sequenceFlow_13">
-        <di:waypoint x="641" y="120" />
-        <di:waypoint x="766" y="120" />
+      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_15" bpmnElement="sequenceFlow_15">
+        <di:waypoint x="1041" y="280" />
+        <di:waypoint x="1166" y="280" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="691" y="98" width="25" height="14" />
+          <dc:Bounds x="1060" y="247" width="87" height="28" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_17" bpmnElement="sequenceFlow_17">
-        <di:waypoint x="1566" y="120" />
-        <di:waypoint x="1666" y="120" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_20" bpmnElement="sequenceFlow_20">
-        <di:waypoint x="1716" y="120" />
-        <di:waypoint x="1816" y="120" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_21" bpmnElement="sequenceFlow_21">
-        <di:waypoint x="1916" y="120" />
-        <di:waypoint x="2016" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_5" bpmnElement="sequenceFlow_5">
         <di:waypoint x="1266" y="280" />
@@ -234,13 +241,6 @@
         <di:waypoint x="1416" y="280" />
         <di:waypoint x="1541" y="280" />
         <di:waypoint x="1541" y="145" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_15" bpmnElement="sequenceFlow_15">
-        <di:waypoint x="1041" y="280" />
-        <di:waypoint x="1166" y="280" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1060" y="247" width="87" height="28" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_10" bpmnElement="sequenceFlow_10">
         <di:waypoint x="241" y="145" />
@@ -263,11 +263,6 @@
           <dc:Bounds x="1021" y="366" width="49" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_4" bpmnElement="sequenceFlow_4">
-        <di:waypoint x="1266" y="440" />
-        <di:waypoint x="1391" y="440" />
-        <di:waypoint x="1391" y="305" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_12" bpmnElement="sequenceFlow_12">
         <di:waypoint x="866" y="280" />
         <di:waypoint x="991" y="280" />
@@ -285,6 +280,11 @@
         <di:waypoint x="841" y="600" />
         <di:waypoint x="1691" y="600" />
         <di:waypoint x="1691" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_4" bpmnElement="sequenceFlow_4">
+        <di:waypoint x="1266" y="440" />
+        <di:waypoint x="1391" y="440" />
+        <di:waypoint x="1391" y="305" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sequenceFlow_11" bpmnElement="sequenceFlow_11">
         <di:waypoint x="416" y="658" />

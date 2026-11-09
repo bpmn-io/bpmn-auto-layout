@@ -86,21 +86,21 @@
       <bpmndi:BPMNShape id="BPMNShape_Event_0ieihwm" bpmnElement="Event_0ieihwm">
         <dc:Bounds x="448" y="302" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1ea03uj" bpmnElement="Flow_1ea03uj">
-        <di:waypoint x="116" y="280" />
-        <di:waypoint x="216" y="280" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1xpqfyn" bpmnElement="Flow_1xpqfyn">
-        <di:waypoint x="316" y="280" />
-        <di:waypoint x="416" y="280" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_03c633m" bpmnElement="Flow_03c633m">
         <di:waypoint x="516" y="280" />
         <di:waypoint x="616" y="280" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1ea03uj" bpmnElement="Flow_1ea03uj">
+        <di:waypoint x="116" y="280" />
+        <di:waypoint x="216" y="280" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1pe80xw" bpmnElement="Flow_1pe80xw">
         <di:waypoint x="716" y="280" />
         <di:waypoint x="816" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1xpqfyn" bpmnElement="Flow_1xpqfyn">
+        <di:waypoint x="316" y="280" />
+        <di:waypoint x="416" y="280" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0hkw5ew" bpmnElement="Flow_0hkw5ew">
         <di:waypoint x="716" y="120" />

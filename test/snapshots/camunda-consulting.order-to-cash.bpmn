@@ -205,13 +205,6 @@
         <di:waypoint x="386" y="640" />
         <di:waypoint x="486" y="640" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_sf_ok" bpmnElement="sf_ok">
-        <di:waypoint x="536" y="640" />
-        <di:waypoint x="636" y="640" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="574" y="618" width="25" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sf3" bpmnElement="sf3">
         <di:waypoint x="736" y="640" />
         <di:waypoint x="836" y="640" />
@@ -219,6 +212,13 @@
       <bpmndi:BPMNEdge id="BPMNEdge_sf4" bpmnElement="sf4">
         <di:waypoint x="936" y="640" />
         <di:waypoint x="1036" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_sf_ok" bpmnElement="sf_ok">
+        <di:waypoint x="536" y="640" />
+        <di:waypoint x="636" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="574" y="618" width="25" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_sf_no" bpmnElement="sf_no">
         <di:waypoint x="511" y="665" />

@@ -60,13 +60,13 @@
       <bpmndi:BPMNShape id="BPMNShape_Event_057bydq" bpmnElement="Event_057bydq">
         <dc:Bounds x="486" y="302" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_19ybtdl" bpmnElement="Flow_19ybtdl">
-        <di:waypoint x="186" y="320" />
-        <di:waypoint x="286" y="320" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_18k5kvu" bpmnElement="Flow_18k5kvu">
         <di:waypoint x="386" y="320" />
         <di:waypoint x="486" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_19ybtdl" bpmnElement="Flow_19ybtdl">
+        <di:waypoint x="186" y="320" />
+        <di:waypoint x="286" y="320" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

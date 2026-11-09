@@ -184,13 +184,13 @@
       <bpmndi:BPMNShape id="BPMNShape_EscalationBoundary" bpmnElement="EscalationBoundary">
         <dc:Bounds x="748" y="222" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_start_outer_merge" bpmnElement="Flow_start_outer_merge">
-        <di:waypoint x="116" y="280" />
-        <di:waypoint x="216" y="280" />
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_end" bpmnElement="Flow_end">
+        <di:waypoint x="1502" y="280" />
+        <di:waypoint x="1634" y="280" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_outer_prepare" bpmnElement="Flow_outer_prepare">
-        <di:waypoint x="266" y="280" />
-        <di:waypoint x="366" y="280" />
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_finish" bpmnElement="Flow_finish">
+        <di:waypoint x="1302" y="280" />
+        <di:waypoint x="1402" y="280" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_middle_merge" bpmnElement="Flow_middle_merge">
         <di:waypoint x="466" y="280" />
@@ -200,35 +200,17 @@
         <di:waypoint x="616" y="280" />
         <di:waypoint x="716" y="280" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_outer_prepare" bpmnElement="Flow_outer_prepare">
+        <di:waypoint x="266" y="280" />
+        <di:waypoint x="366" y="280" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_split" bpmnElement="Flow_split">
         <di:waypoint x="816" y="280" />
         <di:waypoint x="1252" y="280" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_finish" bpmnElement="Flow_finish">
-        <di:waypoint x="1302" y="280" />
-        <di:waypoint x="1402" y="280" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_end" bpmnElement="Flow_end">
-        <di:waypoint x="1502" y="280" />
-        <di:waypoint x="1634" y="280" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_retry" bpmnElement="Flow_nested_retry">
-        <di:waypoint x="1477" y="500" />
-        <di:waypoint x="1602" y="500" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_wait" bpmnElement="Flow_nested_wait">
-        <di:waypoint x="1702" y="500" />
-        <di:waypoint x="1834" y="500" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_feedback" bpmnElement="Flow_nested_feedback">
-        <di:waypoint x="1852" y="482" />
-        <di:waypoint x="1852" y="215" />
-        <di:waypoint x="1277" y="215" />
-        <di:waypoint x="1277" y="255" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_middle_wait" bpmnElement="Flow_middle_wait">
-        <di:waypoint x="1902" y="720" />
-        <di:waypoint x="2002" y="720" />
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_start_outer_merge" bpmnElement="Flow_start_outer_merge">
+        <di:waypoint x="116" y="280" />
+        <di:waypoint x="216" y="280" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_middle_feedback" bpmnElement="Flow_middle_feedback">
         <di:waypoint x="2038" y="720" />
@@ -237,41 +219,53 @@
         <di:waypoint x="591" y="780" />
         <di:waypoint x="591" y="305" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_middle_wait" bpmnElement="Flow_middle_wait">
+        <di:waypoint x="1902" y="720" />
+        <di:waypoint x="2002" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_retry" bpmnElement="Flow_nested_retry">
+        <di:waypoint x="1477" y="500" />
+        <di:waypoint x="1602" y="500" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_outer_retry" bpmnElement="Flow_outer_retry">
         <di:waypoint x="1677" y="610" />
         <di:waypoint x="1802" y="610" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_direct_retry" bpmnElement="Flow_direct_retry">
-        <di:waypoint x="1277" y="305" />
-        <di:waypoint x="1277" y="390" />
-        <di:waypoint x="1402" y="390" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_choice" bpmnElement="Flow_nested_choice">
-        <di:waypoint x="1277" y="305" />
-        <di:waypoint x="1277" y="500" />
-        <di:waypoint x="1427" y="500" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_deep_choice" bpmnElement="Flow_deep_choice">
         <di:waypoint x="1452" y="525" />
         <di:waypoint x="1452" y="610" />
         <di:waypoint x="1627" y="610" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_direct_retry" bpmnElement="Flow_direct_retry">
+        <di:waypoint x="1277" y="305" />
+        <di:waypoint x="1277" y="390" />
+        <di:waypoint x="1402" y="390" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_middle_retry" bpmnElement="Flow_middle_retry">
         <di:waypoint x="1652" y="635" />
         <di:waypoint x="1652" y="720" />
         <di:waypoint x="1802" y="720" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_choice" bpmnElement="Flow_nested_choice">
+        <di:waypoint x="1277" y="305" />
+        <di:waypoint x="1277" y="500" />
+        <di:waypoint x="1427" y="500" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_direct_wait" bpmnElement="Flow_direct_wait">
         <di:waypoint x="1502" y="390" />
         <di:waypoint x="1634" y="390" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_outer_wait" bpmnElement="Flow_outer_wait">
-        <di:waypoint x="1902" y="610" />
-        <di:waypoint x="2002" y="610" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_escalation_end" bpmnElement="Flow_escalation_end">
         <di:waypoint x="1016" y="120" />
         <di:waypoint x="1116" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_wait" bpmnElement="Flow_nested_wait">
+        <di:waypoint x="1702" y="500" />
+        <di:waypoint x="1834" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_outer_wait" bpmnElement="Flow_outer_wait">
+        <di:waypoint x="1902" y="610" />
+        <di:waypoint x="2002" y="610" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_escalation_task" bpmnElement="Flow_escalation_task">
         <di:waypoint x="766" y="222" />
@@ -282,6 +276,12 @@
         <di:waypoint x="1670" y="390" />
         <di:waypoint x="1690" y="390" />
         <di:waypoint x="1690" y="215" />
+        <di:waypoint x="1277" y="215" />
+        <di:waypoint x="1277" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_nested_feedback" bpmnElement="Flow_nested_feedback">
+        <di:waypoint x="1852" y="482" />
+        <di:waypoint x="1852" y="215" />
         <di:waypoint x="1277" y="215" />
         <di:waypoint x="1277" y="255" />
       </bpmndi:BPMNEdge>

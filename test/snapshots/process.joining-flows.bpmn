@@ -34,13 +34,13 @@
       <bpmndi:BPMNShape id="BPMNShape_Gateway_1opkwdv" bpmnElement="Gateway_1opkwdv" isMarkerVisible="true">
         <dc:Bounds x="216" y="80" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0tvdtf6" bpmnElement="Flow_0tvdtf6">
-        <di:waypoint x="116" y="105" />
-        <di:waypoint x="216" y="105" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0nqj82r" bpmnElement="Flow_0nqj82r">
         <di:waypoint x="266" y="105" />
         <di:waypoint x="366" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_0tvdtf6" bpmnElement="Flow_0tvdtf6">
+        <di:waypoint x="116" y="105" />
+        <di:waypoint x="216" y="105" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0dxn10w" bpmnElement="Flow_0dxn10w">
         <di:waypoint x="116" y="221" />

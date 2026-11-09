@@ -29,19 +29,19 @@
       <bpmndi:BPMNShape id="BPMNShape_Gateway_07zgbv2" bpmnElement="Gateway_07zgbv2" isMarkerVisible="true">
         <dc:Bounds x="480" y="95" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_193tj58" bpmnElement="Flow_193tj58">
-        <di:waypoint x="180" y="120" />
-        <di:waypoint x="280" y="120" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_171luj8" bpmnElement="Flow_171luj8">
-        <di:waypoint x="380" y="120" />
-        <di:waypoint x="480" y="120" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0hheopt" bpmnElement="Flow_0hheopt">
         <di:waypoint x="505" y="145" />
         <di:waypoint x="505" y="180" />
         <di:waypoint x="130" y="180" />
         <di:waypoint x="130" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_171luj8" bpmnElement="Flow_171luj8">
+        <di:waypoint x="380" y="120" />
+        <di:waypoint x="480" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_193tj58" bpmnElement="Flow_193tj58">
+        <di:waypoint x="180" y="120" />
+        <di:waypoint x="280" y="120" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

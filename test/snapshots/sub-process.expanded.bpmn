@@ -38,13 +38,13 @@
       <bpmndi:BPMNShape id="BPMNShape_Event_0bq8yf1" bpmnElement="Event_0bq8yf1">
         <dc:Bounds x="768" y="142" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1olmk9l" bpmnElement="Flow_1olmk9l">
-        <di:waypoint x="668" y="160" />
-        <di:waypoint x="768" y="160" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_0bwpqvi" bpmnElement="Flow_0bwpqvi">
         <di:waypoint x="116" y="160" />
         <di:waypoint x="216" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_Flow_1olmk9l" bpmnElement="Flow_1olmk9l">
+        <di:waypoint x="668" y="160" />
+        <di:waypoint x="768" y="160" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_Event_0dmwjyt" bpmnElement="Event_0dmwjyt">
         <dc:Bounds x="256" y="142" width="36" height="36" />
