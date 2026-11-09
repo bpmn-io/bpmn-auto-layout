@@ -64,7 +64,7 @@ export function placeFlowNodes(context: ProcessLayoutContext): ProcessLayoutCont
   const typedPolicy = getRequired(policy);
   const typedRanks = getRequired(ranks);
 
-  placeRecords(graphRecords, typedRanks, typedPolicy);
+  placeRecords(graphRecords, typedRanks, typedPolicy, context.options.stackOrderOverrides);
   compactFeedbackRows(graphRecords, typedPolicy);
   clearBoundaryHandlerExits(
     graphRecords,
@@ -78,7 +78,8 @@ export function placeFlowNodes(context: ProcessLayoutContext): ProcessLayoutCont
     typedGraphEdges,
     typedBoundaryEdges,
     typedRanks,
-    typedPolicy
+    typedPolicy,
+    context.options.stackOrderOverrides
   );
   applyLaneMembership(scope, graphRecords, typedGraphEdges, typedPolicy, layout);
   placeBoundaryEvents(allShapeRecords, typedRecordsByElement);

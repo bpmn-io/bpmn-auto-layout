@@ -37,6 +37,7 @@ type PlacementPolicy = Pick<SemanticPolicy,
   'compactFeedbackNodes'
 >;
 type RankRecords = Map<number, ShapeRecord[]>;
+type StackOrder = ReadonlyMap<BpmnElement, number>;
 type ComponentItem = {
   component: ShapeRecord[];
   extents: {
@@ -80,7 +81,8 @@ import { orderSourceRoots } from '../semantics/SourceRootOrder.js';
 export function placeRecords(
     records: ShapeRecord[],
     ranks: RankAssignment,
-    policy: PlacementPolicy
+    policy: PlacementPolicy,
+    stackOrder: StackOrder = new Map()
 ): void {
   const byRank: RankRecords = new Map();
 
@@ -117,7 +119,7 @@ export function placeRecords(
   for (const rank of rankNumbers) {
     const occupied = new Map<string, number>();
 
-    for (const record of getRequired(byRank.get(rank)).sort((a, b) => a.index - b.index)) {
+    for (const record of getRequired(byRank.get(rank)).sort((a, b) => compareStackOrder(a, b, stackOrder))) {
       const band = policy.bands.get(record.element) || 0;
       const key = `${policy.components.get(record.element)}:${band}`;
       const offset = occupied.get(key) || 0;
@@ -288,7 +290,8 @@ export function packComponents(
     graphEdges: FlowEdge[],
     boundaryEdges: BoundaryEdge[],
     ranks: RankAssignment,
-    policy: PlacementPolicy
+    policy: PlacementPolicy,
+    stackOrder: StackOrder = new Map()
 ): void {
   const parent = new Map<FlowNode, FlowNode>(
     records.map(record => [ record.element, record.element ])
@@ -357,7 +360,7 @@ export function packComponents(
   }
 
   for (const component of ordered) {
-    separateRankOverlaps(component, ranks, policy);
+    separateRankOverlaps(component, ranks, policy, stackOrder);
   }
 
   if (is(scope, 'bpmn:AdHocSubProcess')) {
@@ -477,7 +480,8 @@ function rectanglesOverlapWithGap(a: Bounds, b: Bounds): boolean {
 function separateRankOverlaps(
     records: ShapeRecord[],
     ranks: RankAssignment,
-    policy: PlacementPolicy
+    policy: PlacementPolicy,
+    stackOrder: StackOrder
 ): void {
   const byRank: RankRecords = new Map();
 
@@ -500,7 +504,7 @@ function separateRankOverlaps(
 
       return overlapPlacementOrder(bandA) - overlapPlacementOrder(bandB) ||
         Math.abs(bandA) - Math.abs(bandB) ||
-        a.index - b.index;
+        compareStackOrder(a, b, stackOrder);
     })) {
       let blockers;
 
@@ -525,6 +529,15 @@ function separateRankOverlaps(
 
 function overlapPlacementOrder(band: number): number {
   return band === 0 ? 0 : band > 0 ? 1 : 2;
+}
+
+/**
+ * Orders nodes that share a rank and band. A position decided by the stacking
+ * replay wins; document order only applies to nodes without a decision.
+ */
+function compareStackOrder(a: ShapeRecord, b: ShapeRecord, stackOrder: StackOrder): number {
+  return (stackOrder.get(a.element) ?? Infinity) - (stackOrder.get(b.element) ?? Infinity) ||
+    a.index - b.index;
 }
 
 export function placeBoundaryEvents(

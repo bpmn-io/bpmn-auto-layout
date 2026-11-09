@@ -129,7 +129,9 @@ plane for their child process.
 ### Components and starts
 
 Weakly connected components include ordinary sequence flows and boundary
-handlers. A component starts at:
+handlers. The main spine grows from a replayed seed (see
+[Spine seed and stack order](#spine-seed-and-stack-order)). Every other
+component starts at:
 
 1. its earliest declared start event;
 2. otherwise its earliest node without an incoming sequence flow;
@@ -184,6 +186,27 @@ the spine.
 
 When unobstructed, a spine edge is one horizontal segment from the source's
 right center to the target's left center.
+
+### Spine seed and stack order
+
+Two further choices are decided by replay rather than declaration order, using
+the same ranking as primary-path decisions with stable IDs breaking only exact
+score ties:
+
+- **Spine seed.** When a scope has two to six start events, or no start event
+  and two to six nodes without an incoming sequence flow, each candidate seeds
+  the main spine in a full replay that also optimizes its own stack order and
+  primary paths. Outside that range the earliest declared start seeds the
+  spine.
+- **Stack order.** Graph nodes sharing a component, rank, and band stack
+  vertically, and the first takes the band position. Each such stack of two to
+  four nodes is replayed in every order. Stacks are visited by rank, band, and
+  member IDs; when the joint product of all stacks has at most 24 orders it is
+  searched jointly, otherwise one stack at a time.
+
+Replays stop before event sub-processes, artifacts, and groups are placed, so
+options are compared at the same point as the current layout and the selected
+replay is finished exactly once.
 
 ### Semantic bands
 
@@ -246,7 +269,8 @@ Rank assignment applies three BPMN-specific refinements:
 
 Each rank becomes an x-position. Its width is the widest node in that rank.
 Each semantic band becomes a y-position. Nodes sharing a rank and band are
-separated in declaration order. When tall shapes in different bands overlap at
+separated in the replayed stack order, falling back to declaration order for
+stacks outside the replay bound. When tall shapes in different bands overlap at
 one rank, band `0` keeps its position and outer-band shapes move farther from
 the spine.
 
@@ -732,6 +756,9 @@ extractElements
 → routeSequenceFlows
 → optimizeFlowNodeLayout
 → optimizeEventBasedGatewayJunctions
+→ optimizeSpineSeed
+→ optimizeStackOrder
+→ optimizePrimaryPaths
 → placeEventSubProcesses
 → placeArtifacts
 → placeGroups
@@ -744,7 +771,9 @@ placement; semantic analysis replaces graph and policy state without writing
 geometry. Placement writes initial shape bounds, routing writes provisional
 edge waypoints, adaptive placement and junction optimization may commit
 rerouted candidates, and nested scopes re-enter the process entrypoint through
-a private callback.
+a private callback. The seed, stack-order, and primary-path steps replay the
+scope through that callback without the final three placement steps and
+commit the selected replay.
 
 ### Collaboration pipeline
 

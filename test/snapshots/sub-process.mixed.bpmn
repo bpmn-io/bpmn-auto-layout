@@ -86,7 +86,7 @@
         <dc:Bounds x="542" y="420" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Activity_1arffcs" bpmnElement="Activity_1arffcs" isExpanded="true">
-        <dc:Bounds x="80" y="820" width="316" height="160" />
+        <dc:Bounds x="80" y="580" width="316" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_SequenceFlow_0t4pyqy" bpmnElement="SequenceFlow_0t4pyqy">
         <di:waypoint x="968" y="300" />
@@ -142,14 +142,14 @@
         <di:waypoint x="742" y="300" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_Event_03gw0g6" bpmnElement="Event_03gw0g6">
-        <dc:Bounds x="120" y="882" width="36" height="36" />
+        <dc:Bounds x="120" y="642" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_Activity_1rv3mcn" bpmnElement="Activity_1rv3mcn">
-        <dc:Bounds x="256" y="860" width="100" height="80" />
+        <dc:Bounds x="256" y="620" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_Flow_1snl3y9" bpmnElement="Flow_1snl3y9">
-        <di:waypoint x="156" y="900" />
-        <di:waypoint x="256" y="900" />
+        <di:waypoint x="156" y="660" />
+        <di:waypoint x="256" y="660" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

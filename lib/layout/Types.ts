@@ -81,6 +81,12 @@ export type ProcessLayoutResult = {
   layout: LayoutState;
   semantics: ProcessSemantics;
   warnings: LayoutWarning[];
+  decisions?: ProcessLayoutDecisions;
+};
+
+export type ProcessLayoutDecisions = {
+  primaryEdgeOverrides: Map<BpmnElement, BpmnElement>;
+  stackOrderOverrides: Map<BpmnElement, number>;
 };
 
 export type ProcessLayoutOptions = {
@@ -89,6 +95,11 @@ export type ProcessLayoutOptions = {
   messageFlowEndpointDirections: Map<BpmnElement, Set<string>>;
   primaryEdgeOverrides: Map<BpmnElement, BpmnElement>;
   optimizePrimaryPaths: boolean;
+  stackOrderOverrides: Map<BpmnElement, number>;
+  spineSeedOverride: BpmnElement | null;
+
+  /** replays stop before event sub-processes, artifacts, and groups are placed */
+  finishLayout: boolean;
   primaryPathDiagnostics: PrimaryPathDiagnostic[];
   layoutScope: (
     scope: BpmnElement,

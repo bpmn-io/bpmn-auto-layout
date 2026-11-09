@@ -5,6 +5,8 @@ import { layoutChildScopes } from './steps/layoutChildScopes.js';
 import { optimizeFlowNodeLayout } from './steps/optimizeFlowNodeLayout.js';
 import { optimizeEventBasedGatewayJunctions } from './steps/optimizeEventBasedGatewayJunctions.js';
 import { optimizePrimaryPaths } from './steps/optimizePrimaryPaths.js';
+import { optimizeSpineSeed } from './steps/optimizeSpineSeed.js';
+import { optimizeStackOrder } from './steps/optimizeStackOrder.js';
 import { placeArtifacts } from './steps/placeArtifacts.js';
 import { placeEventSubProcesses } from './steps/placeEventSubProcesses.js';
 import { placeExpandedChildren } from './steps/placeExpandedChildren.js';
@@ -35,7 +37,17 @@ const PROCESS_LAYOUT_STEPS: readonly ProcessLayoutStep[] = Object.freeze([
   routeSequenceFlows,
   optimizeFlowNodeLayout,
   optimizeEventBasedGatewayJunctions,
+  optimizeSpineSeed,
+  optimizeStackOrder,
   optimizePrimaryPaths,
+  placeEventSubProcesses,
+  placeArtifacts,
+  placeGroups
+]);
+
+// steps that run once on the selected layout; replays skip them so a
+// committed replay is not finished twice
+const FINISHING_STEPS: readonly ProcessLayoutStep[] = Object.freeze([
   placeEventSubProcesses,
   placeArtifacts,
   placeGroups
@@ -58,9 +70,10 @@ export function layoutProcessScope(
     ...options,
     layoutScope
   });
-  const steps = context.options.optimizePrimaryPaths
-    ? PROCESS_LAYOUT_STEPS
-    : PROCESS_LAYOUT_STEPS.filter(step => step !== optimizePrimaryPaths);
+  const steps = PROCESS_LAYOUT_STEPS.filter(step => {
+    return (context.options.optimizePrimaryPaths || step !== optimizePrimaryPaths) &&
+      (context.options.finishLayout || !FINISHING_STEPS.includes(step));
+  });
   const completed = steps.reduce((current, runStep) => {
     return runStep(current);
   }, context);
@@ -69,7 +82,11 @@ export function layoutProcessScope(
     primaryPathDiagnostics: completed.options.primaryPathDiagnostics,
     layout: completed.layout,
     semantics: completed.semantics,
-    warnings: completed.warnings
+    warnings: completed.warnings,
+    decisions: {
+      primaryEdgeOverrides: completed.options.primaryEdgeOverrides,
+      stackOrderOverrides: completed.options.stackOrderOverrides
+    }
   };
 }
 
@@ -83,6 +100,9 @@ function createProcessLayoutContext(
       messageFlowEndpointDirections = new Map<BpmnElement, Set<string>>(),
       primaryEdgeOverrides = new Map<BpmnElement, BpmnElement>(),
       optimizePrimaryPaths = true,
+      stackOrderOverrides = new Map<BpmnElement, number>(),
+      spineSeedOverride = null,
+      finishLayout = true,
       primaryPathDiagnostics = [],
       layoutScope
     }: ProcessLayoutContextOptions
@@ -95,6 +115,9 @@ function createProcessLayoutContext(
       messageFlowEndpointDirections,
       primaryEdgeOverrides,
       optimizePrimaryPaths,
+      stackOrderOverrides,
+      spineSeedOverride,
+      finishLayout,
       primaryPathDiagnostics,
       layoutScope
     },

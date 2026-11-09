@@ -38,12 +38,20 @@ const FINSERV_FIXTURE = "camunda-consulting.finserv-loan-kyc.bpmn";
 const DISCONNECTED_COMPONENT_FIXTURE = "scenario.disconnected-components.bpmn";
 const LINK_CONTINUATION_FIXTURE = "link-event.throw-catch.bpmn";
 const INVARIANT_FIXTURES = [
+	"blueprint.fraud-detection-process.bpmn",
 	"blueprint.intelligent-routing-with-openai.bpmn",
 	"camunda-8-tutorials.ai-intelligent-routing-azure-ai.bpmn",
 	"camunda-8-tutorials.ai-intelligent-routing-huggingface.bpmn",
 	"camunda-8-tutorials.ai-intelligent-routing-openai.bpmn",
 	"gateway.inclusive-split-join.bpmn",
+	"link-event.basic.bpmn",
+	"link-event.loop.bpmn",
+	"process.joining-flows.bpmn",
 	"scenario.feedback-side-choice.bpmn",
+	"scenario.implicit-start.bpmn",
+	"scenario.multiple-event-starts.bpmn",
+	"scenario.multiple-start-events.bpmn",
+	"sub-process.expanded-01-hour.bpmn",
 ];
 const GATEWAY_SPINE_FLOW_IDS = [
 	"Flow_174mdxz",

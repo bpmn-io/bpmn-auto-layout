@@ -50,7 +50,8 @@ export function analyzeSemantics(context: ProcessLayoutContext): ProcessLayoutCo
     graphEdges,
     boundaryEdges,
     records,
-    context.options.primaryEdgeOverrides
+    context.options.primaryEdgeOverrides,
+    context.options.spineSeedOverride
   );
   const ranks = assignRanks(
     graphRecords,

@@ -132,6 +132,10 @@ export function optimizePrimaryPaths(
 
     return {
       ...context,
+      options: {
+        ...context.options,
+        primaryEdgeOverrides: overrides
+      },
       semantics: {
         policy: current.policy,
         ranks: current.ranks
@@ -139,7 +143,13 @@ export function optimizePrimaryPaths(
     };
   }
 
-  return context;
+  return {
+    ...context,
+    options: {
+      ...context.options,
+      primaryEdgeOverrides: overrides
+    }
+  };
 }
 
 export function collectPrimaryEdgeOptions(
@@ -269,7 +279,10 @@ function evaluatePrimaryPathCandidate(
     messageFlowEndpointDirections:
       context.options.messageFlowEndpointDirections,
     optimizePrimaryPaths: false,
-    primaryEdgeOverrides
+    primaryEdgeOverrides,
+    stackOrderOverrides: context.options.stackOrderOverrides,
+    spineSeedOverride: context.options.spineSeedOverride,
+    finishLayout: false
   });
   const policy = result.semantics.policy;
   const ranks = result.semantics.ranks;
@@ -303,7 +316,19 @@ function evaluatePrimaryPathCandidate(
 function selectPrimaryPathOption(
     options: PrimaryPathOption[]
 ): PrimaryPathOption | null {
-  const visualDefects = (option: PrimaryPathOption): number[] => {
+  return selectReplayOption(options, (a, b) => compareIds(a.edge, b.edge));
+}
+
+/**
+ * Ranks the replayed options of one layout decision. Shared by every replay
+ * decision so geometry, not declaration order, picks the winner; `compareTies`
+ * only orders options whose scores are identical.
+ */
+export function selectReplayOption<Option extends { result: { score: LayoutScore } }>(
+    options: Option[],
+    compareTies: (a: Option, b: Option) => number
+): Option | null {
+  const visualDefects = (option: Option): number[] => {
     return option.result.score.vector.slice(0, VISUAL_DEFECT_COUNT);
   };
   const [ fewestDefects ] = options
@@ -318,7 +343,7 @@ function selectPrimaryPathOption(
     return compareScores(visualDefects(option), fewestDefects) === 0;
   });
   const undominated = clean.filter(option => {
-    return !clean.some(other => dominates(other, option));
+    return !clean.some(other => dominates(other.result.score, option.result.score));
   });
 
   return [ ...undominated ].sort((a, b) => {
@@ -327,14 +352,11 @@ function selectPrimaryPathOption(
 
     return scoreA.footprint - scoreB.footprint ||
       compareScores(scoreA.vector, scoreB.vector) ||
-      compareIds(a.edge, b.edge);
+      compareTies(a, b);
   })[0] || null;
 }
 
-function dominates(a: PrimaryPathOption, b: PrimaryPathOption): boolean {
-  const scoreA = a.result.score;
-  const scoreB = b.result.score;
-
+function dominates(scoreA: LayoutScore, scoreB: LayoutScore): boolean {
   return scoreA.spineLoadImbalance <= scoreB.spineLoadImbalance &&
     scoreA.bends <= scoreB.bends &&
     (

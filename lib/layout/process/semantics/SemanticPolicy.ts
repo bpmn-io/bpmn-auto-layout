@@ -111,7 +111,8 @@ export function createSemanticPolicy(
     declaredGraphEdges: FlowEdge[],
     boundaryEdges: BoundaryEdge[],
     allRecords: LayoutRecord[],
-    primaryEdgeOverrides: Map<BpmnElement, BpmnElement> = new Map()
+    primaryEdgeOverrides: Map<BpmnElement, BpmnElement> = new Map(),
+    spineSeedOverride: BpmnElement | null = null
 ): SemanticPolicy {
 
   // flow declaration order must not drive layout; IDs only break exact ties
@@ -149,7 +150,8 @@ export function createSemanticPolicy(
     outgoing,
     edgeOrder,
     components,
-    primaryEdgeOverrides
+    primaryEdgeOverrides,
+    spineSeedOverride
   );
   const straightEdges = selectStraightEdges(
     records,
@@ -331,7 +333,8 @@ function selectSemanticSpine(
     outgoing: OutgoingEdges,
     edgeOrder: EdgeOrder,
     components: Map<FlowNode, number>,
-    primaryEdgeOverrides: Map<BpmnElement, BpmnElement>
+    primaryEdgeOverrides: Map<BpmnElement, BpmnElement>,
+    spineSeedOverride: BpmnElement | null
 ): Set<FlowEdge> {
   const spine = new Set<FlowEdge>();
   const starts = records.filter(record => is(record.element, 'bpmn:StartEvent'))
@@ -340,7 +343,8 @@ function selectSemanticSpine(
   const sourceNodes = records.filter(record => {
     return !incomingNodes.has(record.element);
   }).map(record => record.element);
-  const primarySeed = starts[0]?.element ||
+  const primarySeed = records.find(record => record.element === spineSeedOverride)?.element ||
+    starts[0]?.element ||
     sourceNodes[0] ||
     records[0]?.element;
   const adHocSources = is(scope, 'bpmn:AdHocSubProcess') ? sourceNodes : [];

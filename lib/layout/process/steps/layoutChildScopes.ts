@@ -12,7 +12,8 @@ export function layoutChildScopes(context: ProcessLayoutContext): ProcessLayoutC
     layoutScope,
     messageFlowEndpointDirections,
     primaryEdgeOverrides,
-    optimizePrimaryPaths
+    optimizePrimaryPaths,
+    stackOrderOverrides
   } = context.options;
 
   for (const record of records) {
@@ -26,7 +27,8 @@ export function layoutChildScopes(context: ProcessLayoutContext): ProcessLayoutC
         expandedIds,
         messageFlowEndpointDirections,
         primaryEdgeOverrides,
-        optimizePrimaryPaths
+        optimizePrimaryPaths,
+        stackOrderOverrides
       }
     );
 
