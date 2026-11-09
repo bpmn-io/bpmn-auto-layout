@@ -282,6 +282,7 @@ function evaluatePrimaryPathCandidate(
     primaryEdgeOverrides,
     stackOrderOverrides: context.options.stackOrderOverrides,
     spineSeedOverride: context.options.spineSeedOverride,
+    sourceSideOverrides: context.options.sourceSideOverrides,
     finishLayout: false
   });
   const policy = result.semantics.policy;
@@ -310,8 +311,9 @@ function evaluatePrimaryPathCandidate(
  * (hard defects, feedback approaches, shared flow segments, crossings) rank
  * first. Among the options
  * with the fewest visual defects, an option at least as good in both spine
- * balance and bends, and better in one, dominates. Footprint, then the
- * remaining score, then edge IDs decide among undominated options.
+ * balance and bends, and better in one, dominates. Footprint, then bends, then
+ * length, then the remaining score, then edge IDs decide among undominated
+ * options.
  */
 function selectPrimaryPathOption(
     options: PrimaryPathOption[]
@@ -351,6 +353,8 @@ export function selectReplayOption<Option extends { result: { score: LayoutScore
     const scoreB = b.result.score;
 
     return scoreA.footprint - scoreB.footprint ||
+      scoreA.bends - scoreB.bends ||
+      scoreA.length - scoreB.length ||
       compareScores(scoreA.vector, scoreB.vector) ||
       compareTies(a, b);
   })[0] || null;

@@ -112,7 +112,8 @@ export function createSemanticPolicy(
     boundaryEdges: BoundaryEdge[],
     allRecords: LayoutRecord[],
     primaryEdgeOverrides: Map<BpmnElement, BpmnElement> = new Map(),
-    spineSeedOverride: BpmnElement | null = null
+    spineSeedOverride: BpmnElement | null = null,
+    sourceSideOverrides: Map<BpmnElement, number> = new Map()
 ): SemanticPolicy {
 
   // flow declaration order must not drive layout; IDs only break exact ties
@@ -173,7 +174,7 @@ export function createSemanticPolicy(
     straightEdges,
     feedbackRegions.branchDepths
   );
-  const bands = assignSemanticBands(
+  const { bands, secondarySources } = assignSemanticBands(
     records,
     graphEdges,
     boundaryEdges,
@@ -184,7 +185,9 @@ export function createSemanticPolicy(
     components,
     backEdges,
     feedbackRegions.oneSidedSplits,
-    feedbackRegions.branchDepths
+    feedbackRegions.branchDepths,
+    spine,
+    sourceSideOverrides
   );
 
   adjustJoinRankWeights(graphEdges, bands, rankWeights);
@@ -194,6 +197,7 @@ export function createSemanticPolicy(
     spine,
     straightEdges,
     bands,
+    secondarySources,
     components,
     edgeOrder,
     flowNodeDocumentIndex,
@@ -826,8 +830,10 @@ function assignSemanticBands(
     components: Map<FlowNode, number>,
     backEdges: Set<FlowEdge>,
     oneSidedSplits: Set<FlowNode>,
-    feedbackBranchDepths: Map<FlowEdge, number>
-): Map<FlowNode, number> {
+    feedbackBranchDepths: Map<FlowEdge, number>,
+    spine: Set<BpmnElement>,
+    sourceSideOverrides: Map<BpmnElement, number>
+): { bands: Map<FlowNode, number>; secondarySources: FlowNode[] } {
   const nodes = records.map(record => record.element);
   const outgoing: OutgoingEdges = new Map();
   const incomingCount = new Map<FlowNode, number>();
@@ -967,12 +973,72 @@ function assignSemanticBands(
   const sources = records
     .filter(record => incomingCount.get(record.element) === 0 && !boundaryTargets.has(record.element))
     .sort((a, b) => {
-      return reachCount(b.element) - reachCount(a.element) ||
+      return Number(spine.has(b.element)) - Number(spine.has(a.element)) ||
+        reachCount(b.element) - reachCount(a.element) ||
         compareIds(a.element, b.element);
     });
 
+  // the band of the nearest already-placed node a source path merges into
+  const mergeBand = (source: FlowNode): number => {
+    const seen = new Set<FlowNode>([ source ]);
+    let layer = [ source ];
+
+    while (layer.length) {
+      const next: FlowNode[] = [];
+      const merged: number[] = [];
+
+      for (const node of layer) {
+        for (const edge of outgoing.get(node) || []) {
+          const target = edge.targetRef;
+
+          if (backEdges.has(edge) || seen.has(target)) {
+            continue;
+          }
+
+          seen.add(target);
+
+          if (visited.has(target)) {
+            merged.push(getRequired(bands.get(target)));
+          } else {
+            next.push(target);
+          }
+        }
+      }
+
+      if (merged.length) {
+        return merged.sort((a, b) => Math.abs(a) - Math.abs(b) || a - b)[0];
+      }
+
+      layer = next;
+    }
+
+    return 0;
+  };
+  const seededComponents = new Set<number>();
+  const secondarySources: FlowNode[] = [];
+
   for (const record of sources) {
-    visit(record.element, 0);
+    const source = record.element;
+    const component = getRequired(components.get(source));
+
+    if (!seededComponents.has(component)) {
+      seededComponents.add(component);
+      visit(source, 0, component);
+      continue;
+    }
+
+    // later sources of a component get their own band beside their merge, or
+    // share the merge band; which of the three is a replayed choice
+    secondarySources.push(source);
+
+    const side = sourceSideOverrides.get(source) ?? 0;
+    const base = mergeBand(source);
+
+    visit(
+      source,
+      side ? reserveBand(component, base, side) : base,
+      component
+    );
   }
 
   const boundaryOffsets = assignBoundaryBandOffsets(boundaryEdges, allElementsDocumentIndex);
@@ -997,7 +1063,7 @@ function assignSemanticBands(
     visit(record.element, 0);
   }
 
-  return bands;
+  return { bands, secondarySources };
 }
 
 function findFeedbackRegions(

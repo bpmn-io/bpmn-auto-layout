@@ -130,7 +130,7 @@ plane for their child process.
 
 Weakly connected components include ordinary sequence flows and boundary
 handlers. The main spine grows from a replayed seed (see
-[Spine seed and stack order](#spine-seed-and-stack-order)). Every other
+[Spine seed, source bands, and stack order](#spine-seed-source-bands-and-stack-order)). Every other
 component starts at:
 
 1. its earliest declared start event;
@@ -175,8 +175,8 @@ including the current edge:
    defects, shared flow segments, then crossings) remain;
 2. among them, an option at least as good in semantic spine-load balance and
    bends, and strictly better in one, dominates; dominated options are dropped;
-3. the remaining options are ordered by footprint, then the full geometry
-   score, then edge ID.
+3. the remaining options are ordered by footprint, bends, route length, then
+   the full geometry score, then edge ID.
 
 The replay uses at most 16 candidates per scope. Thus neither declaration order
 nor a default-flow preference retains an inferior complete geometry. When two
@@ -187,17 +187,22 @@ the spine.
 When unobstructed, a spine edge is one horizontal segment from the source's
 right center to the target's left center.
 
-### Spine seed and stack order
+### Spine seed, source bands, and stack order
 
-Two further choices are decided by replay rather than declaration order, using
+Three further choices are decided by replay rather than declaration order, using
 the same ranking as primary-path decisions with stable IDs breaking only exact
 score ties:
 
 - **Spine seed.** When a scope has two to six start events, or no start event
   and two to six nodes without an incoming sequence flow, each candidate seeds
-  the main spine in a full replay that also optimizes its own stack order and
-  primary paths. Outside that range the earliest declared start seeds the
-  spine.
+  the main spine in a full replay that also optimizes its own source bands,
+  stack order, and primary paths. Outside that range the earliest declared
+  start seeds the spine.
+- **Source bands.** A component's later sources (see
+  [Semantic bands](#semantic-bands)) either share the band of the nearest node
+  their path merges into, or reserve a band below or above it. Up to two
+  sources are searched jointly in all nine combinations; up to eight are
+  searched one at a time by ID. Beyond that bound they share the merge band.
 - **Stack order.** Graph nodes sharing a component, rank, and band stack
   vertically, and the first takes the band position. Each such stack of two to
   four nodes is replayed in every order. Stacks are visited by rank, band, and
@@ -233,8 +238,11 @@ Band assignment does not use declaration order. Unless a feedback region
 dictates the order, alternatives leaving one split are ordered by how many
 nodes they reach, largest first; target and flow IDs break equal-size ties.
 When no straight edge exists, the largest alternative continues in the
-split's band. Source nodes start band assignment in the same reach-first, ID
-order.
+split's band. Source nodes start band assignment with the spine seed first,
+then in the same reach-first, ID order. The first source of each component
+starts in band `0`; each later source starts its path in a replayed band
+beside or at the band of the nearest already-placed node it merges into (see
+[Source bands](#spine-seed-source-bands-and-stack-order)).
 
 Boundary events stay attached to their host. Escalation events use the top host
 edge and other boundary events use the bottom edge. Events sharing a host side
@@ -757,6 +765,7 @@ extractElements
 → optimizeFlowNodeLayout
 → optimizeEventBasedGatewayJunctions
 → optimizeSpineSeed
+→ optimizeSourceSides
 → optimizeStackOrder
 → optimizePrimaryPaths
 → placeEventSubProcesses
@@ -771,7 +780,7 @@ placement; semantic analysis replaces graph and policy state without writing
 geometry. Placement writes initial shape bounds, routing writes provisional
 edge waypoints, adaptive placement and junction optimization may commit
 rerouted candidates, and nested scopes re-enter the process entrypoint through
-a private callback. The seed, stack-order, and primary-path steps replay the
+a private callback. The seed, source-band, stack-order, and primary-path steps replay the
 scope through that callback without the final three placement steps and
 commit the selected replay.
 

@@ -159,6 +159,7 @@ function evaluateStackOrder(
     primaryEdgeOverrides: context.options.primaryEdgeOverrides,
     stackOrderOverrides: overrides,
     spineSeedOverride: context.options.spineSeedOverride,
+    sourceSideOverrides: context.options.sourceSideOverrides,
     finishLayout: false
   });
   const { policy, ranks } = result.semantics;

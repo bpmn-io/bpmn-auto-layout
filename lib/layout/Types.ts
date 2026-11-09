@@ -53,6 +53,7 @@ export type SemanticPolicy = {
   spine: Set<BpmnElement>;
   straightEdges: Set<BpmnElement>;
   bands: Map<BpmnElement, number>;
+  secondarySources?: BpmnElement[];
   components: Map<BpmnElement, number>;
   edgeOrder: Map<BpmnElement, number>;
   flowNodeDocumentIndex: Map<BpmnElement, number>;
@@ -87,6 +88,7 @@ export type ProcessLayoutResult = {
 export type ProcessLayoutDecisions = {
   primaryEdgeOverrides: Map<BpmnElement, BpmnElement>;
   stackOrderOverrides: Map<BpmnElement, number>;
+  sourceSideOverrides: Map<BpmnElement, number>;
 };
 
 export type ProcessLayoutOptions = {
@@ -97,6 +99,9 @@ export type ProcessLayoutOptions = {
   optimizePrimaryPaths: boolean;
   stackOrderOverrides: Map<BpmnElement, number>;
   spineSeedOverride: BpmnElement | null;
+
+  /** band of each non-seed source of a component: 0 merge band, 1 below, -1 above */
+  sourceSideOverrides: Map<BpmnElement, number>;
 
   /** replays stop before event sub-processes, artifacts, and groups are placed */
   finishLayout: boolean;

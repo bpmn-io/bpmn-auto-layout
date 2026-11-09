@@ -5,6 +5,7 @@ import { layoutChildScopes } from './steps/layoutChildScopes.js';
 import { optimizeFlowNodeLayout } from './steps/optimizeFlowNodeLayout.js';
 import { optimizeEventBasedGatewayJunctions } from './steps/optimizeEventBasedGatewayJunctions.js';
 import { optimizePrimaryPaths } from './steps/optimizePrimaryPaths.js';
+import { optimizeSourceSides } from './steps/optimizeSourceSides.js';
 import { optimizeSpineSeed } from './steps/optimizeSpineSeed.js';
 import { optimizeStackOrder } from './steps/optimizeStackOrder.js';
 import { placeArtifacts } from './steps/placeArtifacts.js';
@@ -38,6 +39,7 @@ const PROCESS_LAYOUT_STEPS: readonly ProcessLayoutStep[] = Object.freeze([
   optimizeFlowNodeLayout,
   optimizeEventBasedGatewayJunctions,
   optimizeSpineSeed,
+  optimizeSourceSides,
   optimizeStackOrder,
   optimizePrimaryPaths,
   placeEventSubProcesses,
@@ -85,7 +87,8 @@ export function layoutProcessScope(
     warnings: completed.warnings,
     decisions: {
       primaryEdgeOverrides: completed.options.primaryEdgeOverrides,
-      stackOrderOverrides: completed.options.stackOrderOverrides
+      stackOrderOverrides: completed.options.stackOrderOverrides,
+      sourceSideOverrides: completed.options.sourceSideOverrides
     }
   };
 }
@@ -102,6 +105,7 @@ function createProcessLayoutContext(
       optimizePrimaryPaths = true,
       stackOrderOverrides = new Map<BpmnElement, number>(),
       spineSeedOverride = null,
+      sourceSideOverrides = new Map<BpmnElement, number>(),
       finishLayout = true,
       primaryPathDiagnostics = [],
       layoutScope
@@ -117,6 +121,7 @@ function createProcessLayoutContext(
       optimizePrimaryPaths,
       stackOrderOverrides,
       spineSeedOverride,
+      sourceSideOverrides,
       finishLayout,
       primaryPathDiagnostics,
       layoutScope

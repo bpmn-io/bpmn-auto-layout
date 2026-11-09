@@ -64,7 +64,8 @@ export function optimizeSpineSeed(
       ...context.options,
       spineSeedOverride: winner.seed,
       primaryEdgeOverrides: winner.replay.decisions?.primaryEdgeOverrides || context.options.primaryEdgeOverrides,
-      stackOrderOverrides: winner.replay.decisions?.stackOrderOverrides || context.options.stackOrderOverrides
+      stackOrderOverrides: winner.replay.decisions?.stackOrderOverrides || context.options.stackOrderOverrides,
+      sourceSideOverrides: winner.replay.decisions?.sourceSideOverrides || context.options.sourceSideOverrides
     },
     semantics: {
       policy: winner.result.policy,
@@ -100,6 +101,7 @@ function evaluateSeed(
     primaryEdgeOverrides: context.options.primaryEdgeOverrides,
     stackOrderOverrides: context.options.stackOrderOverrides,
     spineSeedOverride: seed,
+    sourceSideOverrides: context.options.sourceSideOverrides,
     finishLayout: false
   });
   const { policy, ranks } = replay.semantics;
