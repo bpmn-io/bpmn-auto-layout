@@ -42,12 +42,12 @@ jobs:
         echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
     - name: Checkout trusted report generator
       if: steps.pull_request.outputs.active == 'true'
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       with:
         fetch-depth: 0
     - name: Use Node.js
       if: steps.pull_request.outputs.active == 'true'
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
       with:
         node-version: 24
         cache: 'npm'
@@ -72,7 +72,7 @@ jobs:
         echo "short_sha=${HEAD_SHA:0:7}" >> "$GITHUB_OUTPUT"
     - name: Checkout Pages
       if: steps.pull_request.outputs.active == 'true'
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       with:
         ref: gh-pages
         path: pages
@@ -158,7 +158,7 @@ jobs:
       cancel-in-progress: false
     steps:
     - name: Checkout Pages
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       with:
         ref: gh-pages
     - name: Remove layout review
