@@ -21,4 +21,5 @@ describe('Inspector timing', function() {
     );
     assert.strictEqual(INSPECTOR_LAYOUT_TIMING_RUNS, 5);
   });
+
 });

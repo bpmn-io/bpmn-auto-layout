@@ -66,6 +66,7 @@ describe('Layout review', function(this: TimedTestContext) {
     fs.rmSync(repositoryDirectory, { recursive: true, force: true });
   });
 
+
   it('should compare base and head snapshots', async function() {
     const baseRef = git('rev-parse', 'HEAD').trim();
     const proposedSnapshot = snapshot + '\n';
@@ -106,6 +107,7 @@ describe('Layout review', function(this: TimedTestContext) {
     assert.ok(report.includes('Snapshot changes'));
   });
 
+
   it('should reject a new fixture without a snapshot', async function() {
     const baseRef = git('rev-parse', 'HEAD').trim();
 
@@ -124,6 +126,7 @@ describe('Layout review', function(this: TimedTestContext) {
       /Fixture test\/fixtures\/new-fixture\.bpmn needs a matching snapshot/
     );
   });
+
 
   it('should compare renamed fixtures and snapshots', async function() {
     const baseRef = git('rev-parse', 'HEAD').trim();
@@ -178,6 +181,7 @@ describe('Layout review', function(this: TimedTestContext) {
       '-m', message
     );
   }
+
 });
 
 function parseReviewPayload(report: string): ReviewPayload {

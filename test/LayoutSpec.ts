@@ -298,7 +298,9 @@ describe('Layout', function(this: SuiteContext) {
       });
 
     });
+
   });
+
 
   describe('Layout behavior', function() {
 
@@ -332,6 +334,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should route boundary-to-host loops into the left side', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'sub-process.expanded-self-loop.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -354,6 +357,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(end.x, target.x);
       assert.strictEqual(end.y, target.y + target.height / 2);
     });
+
 
     it('should preserve nested split and merge bands', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'scenario.issue-131.bpmn'), 'utf8');
@@ -400,6 +404,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(end.y, target.y + target.height);
     });
 
+
     it('should place alternatives to a default flow on consecutive bands', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.intelligent-routing-with-openai.bpmn'),
@@ -445,6 +450,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should route an implicit task split like a gateway split', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'task.default-flow.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -471,6 +477,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(end.y, alternative.y + alternative.height / 2);
     });
 
+
     it('should route a boundary event split vertically', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'boundary-event.multiple.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -496,6 +503,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should reuse branch bands with disjoint rank intervals', async function() {
       const cases: [ string, string, string ][] = [
         [ 'gateway.multiple-with-tasks.bpmn', 'Activity_0011ct6', 'Activity_16ahi4e' ],
@@ -518,6 +526,7 @@ describe('Layout', function(this: SuiteContext) {
         );
       }
     });
+
 
     it('should keep boundary handler paths on coherent bands', async function() {
       const cases: [ string, [ string, string ][] ][] = [
@@ -557,6 +566,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should preserve outward boundary-to-task side-center dockings', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'process.error-handling.bpmn'),
@@ -594,6 +604,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(beforeEnd.x < end.x);
     });
 
+
     it('should order same-side boundary handlers by outward destination distance', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'process.error-handling.bpmn'),
@@ -628,6 +639,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should route boundary handlers through a vertical exit stub', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.safeguard-agent.bpmn'),
@@ -652,6 +664,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(edge.waypoint[1].x, edge.waypoint[0].x);
       assert.ok(edge.waypoint[1].y > edge.waypoint[0].y);
     });
+
 
     it('should route aligned link-catch continuations directly', async function() {
       const xml = fs.readFileSync(
@@ -682,6 +695,7 @@ describe('Layout', function(this: SuiteContext) {
         ]
       );
     });
+
 
     it('should preserve side-center dockings when an edge crossing is unavoidable', async function() {
       const xml = fs.readFileSync(
@@ -716,6 +730,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(penultimate(edge.waypoint).y, last(edge.waypoint).y);
     });
 
+
     it('should keep adjusted sequence flow dockings orthogonal', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-consulting.finserv-loan-kyc.bpmn'),
@@ -745,6 +760,7 @@ describe('Layout', function(this: SuiteContext) {
         assert.ok(previous.x === current.x || previous.y === current.y);
       }
     });
+
 
     it('should route bottom error boundaries without backtracking', async function() {
       const xml = fs.readFileSync(
@@ -784,6 +800,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should keep local U-channels clear of unrelated events', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-8-tutorials.ai-agent-chat-with-mcp.bpmn'),
@@ -812,6 +829,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(channel.y >= event.y + event.height + LOCAL_U_OBSTACLE_CLEARANCE);
     });
 
+
     it('should transpose blocked cross-band endpoint sides before global routing', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-consulting.insurance-fnol.bpmn'),
@@ -839,6 +857,7 @@ describe('Layout', function(this: SuiteContext) {
         ]
       );
     });
+
 
     it('should route cross-band events through facing sides before transposing', async function() {
       const xml = fs.readFileSync(
@@ -869,6 +888,7 @@ describe('Layout', function(this: SuiteContext) {
       );
     });
 
+
     it('should align link catch continuations until they rejoin', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-8-tutorials.capital-market-exception-processing.bpmn'),
@@ -892,6 +912,7 @@ describe('Layout', function(this: SuiteContext) {
 
       assert.ok(continuation.every(y => y === continuation[0]));
     });
+
 
     it('should keep boundary handler endings in their exception bands', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'boundary-event.mixed.bpmn'), 'utf8');
@@ -935,6 +956,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(errorFlow.y, errorHandler.y + errorHandler.height / 2);
     });
 
+
     it('should place lower boundary paths below the normal-flow spine', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'boundary-event.simple.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -953,6 +975,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(spineFlow.length, 2);
       assert.strictEqual(spineFlow[0].y, spineFlow[1].y);
     });
+
 
     it('should keep the spine straight when boundary handlers rejoin it directly', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'boundary-event.handler-rejoin.bpmn'), 'utf8');
@@ -993,6 +1016,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(penultimate(escalationRejoin).x, last(escalationRejoin).x);
     });
 
+
     it('should keep the primary gateway path straight', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'gateway.multiple.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -1032,6 +1056,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(feedback[2].x, feedback[3].x);
     });
 
+
     it('should dock vertical gateway joins at the gateway center', async function() {
       for (const fixture of [ 'process.joining-flows.bpmn', 'scenario.declaration-order-ties.bpmn' ]) {
         const xml = fs.readFileSync(path.join(fixturesDirectory, fixture), 'utf8');
@@ -1064,6 +1089,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should keep primary paths straight across all components', async function() {
       const cases: [ string, string ][] = [
         [ 'link-event.throw-catch.bpmn', 'Flow_1pi9i8e' ],
@@ -1083,6 +1109,7 @@ describe('Layout', function(this: SuiteContext) {
         assert.strictEqual(edge.waypoint[0].y, edge.waypoint[1].y);
       }
     });
+
 
     it('should orient forward cross-band target dockings outward', async function() {
       const cases: [ string, string ][] = [
@@ -1115,6 +1142,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should keep terminal gateway branches compact with one bend', async function() {
       const cases = [
         [ 'gateway.exclusive-default.bpmn', 'Flow_0bxi7vh' ],
@@ -1146,6 +1174,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should align nested gateway joins in their enclosing branch', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'gateway.nested.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -1171,6 +1200,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(edge.waypoint[0].x, edge.waypoint[1].x);
     });
 
+
     it('should preserve straight spines for implicit starts and long branch edges', async function() {
       const cases: [ string, string[] ][] = [
         [ 'scenario.happy-path.bpmn', [ 'Flow_0yql2id', 'Flow_1jqd6cn', 'Flow_04fevuo', 'Flow_0lzabzl' ] ],
@@ -1193,6 +1223,7 @@ describe('Layout', function(this: SuiteContext) {
         }
       }
     });
+
 
     it('should break process cycles relative to their semantic start', async function() {
       const xml = fs.readFileSync(
@@ -1233,6 +1264,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(feedback[1].y, feedback[2].y);
       assert.strictEqual(feedback[2].x, feedback[3].x);
     });
+
 
     it('should include boundary handler paths when breaking process cycles', async function() {
       const xml = fs.readFileSync(
@@ -1300,6 +1332,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should prefer a normal completion path over terminal alternatives', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.safeguard-agent.bpmn'),
@@ -1348,6 +1381,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should reserve horizontal bays for detached terminal alternatives', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.safeguard-agent.bpmn'),
@@ -1374,6 +1408,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(centerY(alternatives[1][1]), centerY(alternatives[2][1]));
     });
 
+
     it('should place detached boundary handlers before nearby alternatives', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-consulting.lifesci-pharmacovigilance.bpmn'),
@@ -1399,6 +1434,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(centerY(manualEnd) < centerY(periodic));
     });
 
+
     it('should not reserve horizontal bays for boundary handlers across lanes', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-consulting.finserv-loan-kyc.bpmn'),
@@ -1413,6 +1449,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(shapes.get('Notify').x, shapes.get('Remediate').x);
       assert.strictEqual(shapes.get('End_Ok').x, shapes.get('End_Err').x);
     });
+
 
     it('should route shape-spanning forward edges like feedback edges', async function() {
       const cases: [ string, string[] ][] = [
@@ -1447,6 +1484,7 @@ describe('Layout', function(this: SuiteContext) {
         }
       }
     });
+
 
     it('should choose the shortest default-flow channel independent of text annotations', async function() {
       const xml = fs.readFileSync(
@@ -1502,6 +1540,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should dock tall cross-band sources by their connection-port centers', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'scenario.multiple-sub-processes.bpmn'),
@@ -1526,6 +1565,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(lowerIncoming.y, target.y + target.height);
     });
 
+
     it('should assign nested U-routes by span depth', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'scenario.determinism.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -1538,6 +1578,7 @@ describe('Layout', function(this: SuiteContext) {
 
       assert.strictEqual(outerChannelY - innerChannelY, 20);
     });
+
 
     it('should route overlapping U-spans below later-starting spans', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'gateway.multiple-complex.bpmn'), 'utf8');
@@ -1555,6 +1596,7 @@ describe('Layout', function(this: SuiteContext) {
 
       assert.deepStrictEqual(channels, [ 240, 220, 200, 180 ]);
     });
+
 
     it('should align message flows between process nodes vertically', async function() {
       const xml = fs.readFileSync(
@@ -1581,6 +1623,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(last(edge.waypoint).y, target.y);
       assert.strictEqual(edge.waypoint[0].x, edge.waypoint[1].x);
     });
+
 
     it('should preserve participant perimeter elbows during DI docking', async function() {
       const xml = fs.readFileSync(
@@ -1622,6 +1665,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(bendCount <= 4);
     });
 
+
     it('should reserve participant header space before process content', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.event-registration.bpmn'),
@@ -1641,6 +1685,7 @@ describe('Layout', function(this: SuiteContext) {
         participant.x + PARTICIPANT_HEADER_WIDTH + SUB_PROCESS_PADDING
       );
     });
+
 
     it('should route collaboration messages around process annotations', async function() {
       const xml = fs.readFileSync(
@@ -1714,6 +1759,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should route message flows to collapsed subprocesses', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'collaboration.message-flow-to-collapsed-child.bpmn'),
@@ -1743,6 +1789,7 @@ describe('Layout', function(this: SuiteContext) {
         VERTICAL_GAP
       );
     });
+
 
     it('should optimize connected participant geometry', async function() {
       const xml = fs.readFileSync(
@@ -1854,6 +1901,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should align message endpoints by translating participants', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'process.application-processing.bpmn'),
@@ -1935,6 +1983,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(id4Association[0].x, id4Association[1].x);
     });
 
+
     it('should size and position collapsed participants from message anchors', async function() {
       const xml = fs.readFileSync(
         path.join(
@@ -1982,6 +2031,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should include obstacle-avoiding message docks in collapsed participants', async function() {
       const xml = fs.readFileSync(
         path.join(
@@ -2027,6 +2077,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(avoidedDock.x < hardware.x + hardware.width);
     });
 
+
     it('should size empty process participants around message docks', async function() {
       const xml = fs.readFileSync(
         path.join(
@@ -2065,6 +2116,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should place text annotations after message-independent process routing', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.event-registration.bpmn'),
@@ -2089,6 +2141,7 @@ describe('Layout', function(this: SuiteContext) {
         annotation.x >= edge.waypoint[0].x
       );
     });
+
 
     it('should size and place long text annotations without covering process flow', async function() {
       const xml = fs.readFileSync(
@@ -2125,6 +2178,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should allow text annotations outside their owner participant', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.telco-service-order-fulfillment-retail.bpmn'),
@@ -2146,6 +2200,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(participant.width - lane.width, 30);
     });
 
+
     it('should keep data object references inside their owner lane', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'process.application-processing.bpmn'),
@@ -2164,6 +2219,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(dataObject.x + dataObject.width <= lane.x + lane.width);
       assert.ok(dataObject.y + dataObject.height <= lane.y + lane.height);
     });
+
 
     it('should give multiply-associated data objects shared clearance', async function() {
       const cases = [
@@ -2212,6 +2268,7 @@ describe('Layout', function(this: SuiteContext) {
         }
       }
     });
+
 
     it('should fan out repeated associations between the same elements', async function() {
       const xml = fs.readFileSync(
@@ -2277,6 +2334,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should not weight repeated associations as additional owners', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'process.application-processing.bpmn'),
@@ -2300,6 +2358,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(dataObject.x + dataObject.width / 2 < ownerMidpoint);
     });
 
+
     it('should align data references with connected owners when possible', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'data-object-and-store.reference.bpmn'),
@@ -2322,6 +2381,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(aligned(dataObject, firstTask) || aligned(dataObject, secondTask));
       assert.ok(aligned(dataStore, firstTask));
     });
+
 
     it('should route data associations orthogonally around unrelated shapes', async function() {
       const xml = fs.readFileSync(
@@ -2352,6 +2412,7 @@ describe('Layout', function(this: SuiteContext) {
         );
       }
     });
+
 
     it('should keep data associations clear of unrelated flows when possible', async function() {
       const xml = fs.readFileSync(
@@ -2388,6 +2449,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should keep strongly connected collapsed participants adjacent', async function() {
       const xml = fs.readFileSync(
         path.join(
@@ -2410,6 +2472,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(capitalMarket.y < broker.y);
       assert.strictEqual(customer.y - broker.y - broker.height, 80);
     });
+
 
     it('should emit artifact DI with boundary-docked associations', async function() {
       const xml = fs.readFileSync(
@@ -2436,6 +2499,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(last(edge.waypoint).x, annotation.x + annotation.width / 2);
       assert.strictEqual(last(edge.waypoint).y, annotation.y + annotation.height);
     });
+
 
     it('should keep data artifacts clear of sequence flows', async function() {
       const xml = fs.readFileSync(
@@ -2477,6 +2541,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should keep artifacts clear across semantic scopes', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.servicenow-integration-blueprint.bpmn'),
@@ -2517,6 +2582,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should route artifact associations without bendpoints', async function() {
       for (const fixture of [
         'camunda-8-tutorials.order-fulfillment.bpmn',
@@ -2534,6 +2600,7 @@ describe('Layout', function(this: SuiteContext) {
         assert.ok(associations.every(edge => edge.waypoint.length === 2), fixture);
       }
     });
+
 
     it('should place tool annotations directly below their owner', async function() {
       const xml = fs.readFileSync(
@@ -2556,6 +2623,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(annotation.y >= task.y + task.height);
       assert.strictEqual(edge.waypoint[0].x, edge.waypoint[1].x);
     });
+
 
     it('should associate parent-scope annotations with expanded subprocess contents', async function() {
       const xml = fs.readFileSync(
@@ -2593,6 +2661,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(isOnBoundary(last(edge.waypoint), annotation));
     });
 
+
     it('should emit labels for named external-label owners in every plane', async function() {
       const xml = fs.readFileSync(
         path.join(
@@ -2620,6 +2689,7 @@ describe('Layout', function(this: SuiteContext) {
         }
       }
     });
+
 
     it('should emit activity-owned data association DI', async function() {
       const xml = fs.readFileSync(
@@ -2664,6 +2734,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(sideCenter, true);
     });
 
+
     it('should emit event-owned data association DI', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'event.data-association.bpmn'),
@@ -2684,6 +2755,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(edges.every(edge => edge.waypoint.length >= 2));
       assert.deepStrictEqual(result.warnings, []);
     });
+
 
     it('should move tangent message-flow dockings away from task corners', async function() {
       const xml = fs.readFileSync(
@@ -2716,6 +2788,7 @@ describe('Layout', function(this: SuiteContext) {
           point.x <= Math.max(start.x, last(messageFlow).x);
       }));
     });
+
 
     it('should route sequence flows across intervening lanes', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'lane.skipping-lanes.bpmn'), 'utf8');
@@ -2803,6 +2876,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(getRequired(metrics.current).wrongWayDockings, 0);
     });
 
+
     it('should preserve semantic rows inside lanes', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'lane.error-handler.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -2824,6 +2898,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(centerY('Activity_1r334k1'), centerY('Activity_1xlvaox'));
       assert.strictEqual(centerY('Activity_1xlvaox'), centerY('Event_03g57yi'));
     });
+
 
     it('should treat ad hoc source tasks as primary path seeds', async function() {
       const xml = fs.readFileSync(
@@ -2859,6 +2934,7 @@ describe('Layout', function(this: SuiteContext) {
         assert.strictEqual(edge.waypoint[0].y, edge.waypoint[1].y);
       }
     });
+
 
     it('should preserve semantic primary paths in compact ad hoc regions', async function() {
       const xml = fs.readFileSync(
@@ -2915,6 +2991,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should compact ad hoc flow regions and disconnected activities', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-8-tutorials.ai-agent-chat-with-mcp.bpmn'),
@@ -2963,6 +3040,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(getRequired(metrics.current).crossings, 0);
     });
 
+
     it('should leave text annotations clear of expanded subprocess borders', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.communication-agent.bpmn'),
@@ -2981,6 +3059,7 @@ describe('Layout', function(this: SuiteContext) {
           EXPANDED_SUBPROCESS_ANNOTATION_CLEARANCE
       );
     });
+
 
     it('should derive group bounds from explicit members', async function() {
       const xml = fs.readFileSync(
@@ -3042,6 +3121,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.deepStrictEqual(result.warnings, []);
     });
 
+
     it('should warn when a group has no visible explicit members', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'artifact.group-without-members.bpmn'),
@@ -3070,6 +3150,7 @@ describe('Layout', function(this: SuiteContext) {
         }
       );
     });
+
 
     it('should lay out collaboration artifacts', async function() {
       const xml = fs.readFileSync(
@@ -3126,6 +3207,7 @@ describe('Layout', function(this: SuiteContext) {
       ]);
       assert.deepStrictEqual(result.warnings, []);
     });
+
 
     it('should keep collaboration annotations clear of containers and flows', async function() {
       const xml = fs.readFileSync(
@@ -3210,6 +3292,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should keep process annotations clear of their future participant edge', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'blueprint.car-rental-booking-process.bpmn'),
@@ -3234,6 +3317,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(inside || !overlaps);
     });
 
+
     it('should prefer a near-shortest straight annotation association', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'camunda-8-tutorials.absence-request.bpmn'),
@@ -3252,6 +3336,7 @@ describe('Layout', function(this: SuiteContext) {
         waypoints.every(({ y }) => y === waypoints[0].y)
       );
     });
+
 
     it('should account for gaps when packing disconnected ad hoc activities', async function() {
       const xml = fs.readFileSync(
@@ -3277,6 +3362,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.strictEqual(new Set(tools.map(tool => tool.y)).size, 2);
     });
 
+
     it('should avoid proper crossings between shared endpoint channels', async function() {
       const xml = fs.readFileSync(
         path.join(fixturesDirectory, 'scenario.multiple-ad-hoc.bpmn'),
@@ -3287,6 +3373,7 @@ describe('Layout', function(this: SuiteContext) {
 
       assert.strictEqual(getRequired(metrics.current).crossings, 0);
     });
+
 
     it('should route expanded subprocess entries and boundary handlers cleanly', async function() {
       const xml = fs.readFileSync(
@@ -3333,6 +3420,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should fan default alternatives outward from off-spine gateways', async function() {
       const xml = fs.readFileSync(
         path.join(
@@ -3374,6 +3462,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(approvalContinuation[2].y > approvalContinuation[1].y);
     });
 
+
     it('should use task dimensions for collapsed activity containers', async function() {
       const cases: [ string, string, ((xml: string) => string) | null ][] = [
         [ 'sub-process.collapsed.bpmn', 'Activity_10ce7yr', null ],
@@ -3413,6 +3502,7 @@ describe('Layout', function(this: SuiteContext) {
       }
     });
 
+
     it('should emit visible gateway markers', async function() {
       const xml = fs.readFileSync(path.join(fixturesDirectory, 'scenario.declaration-order-ties.bpmn'), 'utf8');
       const output = await layoutProcess(xml);
@@ -3426,6 +3516,7 @@ describe('Layout', function(this: SuiteContext) {
       assert.ok(gateways.every(gateway => gateway.isMarkerVisible === true));
       assert.ok(gateways.every(gateway => gateway.bpmnElement.$instanceOf('bpmn:ExclusiveGateway')));
     });
+
 
     it('should tile lanes inside their participant', async function() {
       for (const fixture of [ 'lane.single.bpmn', 'lane.multiple.bpmn', 'lane.empty.bpmn' ]) {
@@ -3457,6 +3548,7 @@ describe('Layout', function(this: SuiteContext) {
         }
       }
     });
+
   });
 
   fs.readdirSync(fixturesDirectory)

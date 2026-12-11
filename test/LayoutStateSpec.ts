@@ -58,4 +58,5 @@ describe('LayoutState', function() {
       [ nestedEdge, [ { x: 120, y: 40 }, { x: 220, y: 40 } ] ]
     ]);
   });
+
 });

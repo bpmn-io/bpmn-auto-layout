@@ -21,6 +21,7 @@ describe('API', function() {
     assert.deepStrictEqual(result.warnings, []);
   });
 
+
   it('should expose structured layout warnings', function() {
     const warning = new LayoutWarning(
       'EXAMPLE_WARNING',
@@ -37,10 +38,12 @@ describe('API', function() {
     assert.deepStrictEqual(warning.relatedElementIds, [ 'Element_2' ]);
   });
 
+
   it('should expose the CommonJS entry point', function() {
     const commonJsApi: typeof import('bpmn-auto-layout') = require('bpmn-auto-layout');
 
     assert.strictEqual(commonJsApi.layoutProcess, layoutProcess);
     assert.strictEqual(commonJsApi.LayoutWarning, LayoutWarning);
   });
+
 });

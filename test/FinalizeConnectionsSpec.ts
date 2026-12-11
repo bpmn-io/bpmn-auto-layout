@@ -45,4 +45,5 @@ describe('FinalizeConnections', function() {
       { x: 200, y: 200 }
     ]);
   });
+
 });

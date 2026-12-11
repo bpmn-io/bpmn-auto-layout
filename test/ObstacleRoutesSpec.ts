@@ -46,4 +46,5 @@ describe('ObstacleRoutes', function() {
       }
     ]);
   });
+
 });

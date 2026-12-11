@@ -13,6 +13,7 @@ describe('Layout metrics', function() {
     await run();
   });
 
+
   it('should count endpoint segments that enter their docked shapes', async function() {
     const correct = await computeMetrics(metricFixture([
       [ 200, 140 ],
@@ -49,6 +50,7 @@ describe('Layout metrics', function() {
     assert.strictEqual(corner.wrongWayDockings, 1);
   });
 
+
   it('should require side-center dockings for events and gateways', async function() {
     const semantic = [
       '<bpmn:task id="Source"><bpmn:outgoing>Flow</bpmn:outgoing></bpmn:task>',
@@ -79,6 +81,7 @@ describe('Layout metrics', function() {
     assert.strictEqual(detached.detachedDockings, 2);
   });
 
+
   it('should count non-orthogonal sequence and message flows but exclude associations', async function() {
     const orthogonal = await computeMetrics(metricFixture([
       [ 200, 140 ],
@@ -108,6 +111,7 @@ describe('Layout metrics', function() {
     assert.strictEqual(messageFlow.nonOrthogonalConnections, 1);
   });
 
+
   it('should count 180-degree sequence flow turns but exclude associations', async function() {
     const direct = await computeMetrics(metricFixture([
       [ 200, 140 ],
@@ -133,6 +137,7 @@ describe('Layout metrics', function() {
     assert.strictEqual(association.backtrackingConnections, 0);
   });
 
+
   it('should exclude artifacts from hard geometry defects', async function() {
     const metrics = await computeMetrics(metricFixture(
       [
@@ -146,6 +151,7 @@ describe('Layout metrics', function() {
     assert.strictEqual(metrics.overlaps, 0);
     assert.strictEqual(metrics.edgeShapeIntersections, 0);
   });
+
 
   it('should report explicit and renderer-derived label overlaps', async function() {
     const extraSemantic = '<bpmn:task id="Block" />';
@@ -187,6 +193,7 @@ describe('Layout metrics', function() {
     assert.strictEqual((await computeMetrics(container)).labelShapeOverlaps, 0);
   });
 
+
   it('should report labels overlapping connection interiors', async function() {
     const ownEdge = metricFixture(
       [
@@ -210,6 +217,7 @@ describe('Layout metrics', function() {
     assert.strictEqual((await computeMetrics(ownEdge)).labelEdgeOverlaps, 1);
     assert.strictEqual((await computeMetrics(shapeLabel)).labelEdgeOverlaps, 1);
   });
+
 
   it('should expose geometry findings for inspector highlights', async function() {
     const overlap = await analyzeMetrics(metricFixture(
@@ -281,6 +289,7 @@ describe('Layout metrics', function() {
     } ]);
   });
 
+
   it('should measure human-oriented layout qualities', async function() {
     const metrics = await computeMetrics(layoutQualityFixture());
 
@@ -291,6 +300,7 @@ describe('Layout metrics', function() {
     assert.strictEqual(metrics.gridAlignment, 100);
     assert.strictEqual(metrics.branchSymmetry, 100);
   });
+
 
   it('should detect asymmetric non-default gateway fans', async function() {
     const metrics = await computeMetrics(layoutQualityFixture(80));

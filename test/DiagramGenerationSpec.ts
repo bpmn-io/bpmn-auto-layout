@@ -60,6 +60,7 @@ describe('DiagramGeneration', function() {
     ]);
   });
 
+
   it('should generate external labels from final geometry', function() {
     const moddle = new BpmnModdle();
     const process = moddle.create('bpmn:Process', { id: 'Process' });
@@ -87,6 +88,7 @@ describe('DiagramGeneration', function() {
       height: 14
     });
   });
+
 
   it('should place labels against emitted integer geometry', function() {
     const moddle = new BpmnModdle();
@@ -121,6 +123,7 @@ describe('DiagramGeneration', function() {
       height: 14
     });
   });
+
 
   it('should generate separate diagrams for collapsed subprocess layouts', function() {
     const moddle = new BpmnModdle();
@@ -169,6 +172,7 @@ describe('DiagramGeneration', function() {
       height: 14
     });
   });
+
 });
 
 function findEdge(diagram: BpmnDiagram): BpmnEdge {

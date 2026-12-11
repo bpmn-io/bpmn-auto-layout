@@ -39,6 +39,7 @@ describe('MessageFlowRouting', function() {
       { x: 150, y: 140 }
     ]);
   });
+
 });
 
 function participant(id: string) {

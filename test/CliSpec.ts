@@ -36,6 +36,7 @@ describe('CLI', function() {
     await fs.rm(temporaryDirectory, { recursive: true, force: true });
   });
 
+
   it('should replace a BPMN file in place by default', async function() {
     const input = await copyFixture('scenario.simple.bpmn');
     const original = await fs.readFile(input, 'utf8');
@@ -49,6 +50,7 @@ describe('CLI', function() {
     assert.ok(output.includes('bpmndi:BPMNDiagram'));
   });
 
+
   it('should write layout XML to stdout without changing the input', async function() {
     const input = await copyFixture('scenario.simple.bpmn');
     const original = await fs.readFile(input, 'utf8');
@@ -60,6 +62,7 @@ describe('CLI', function() {
     assert.notStrictEqual(result.stdout, original);
     assert.ok(result.stdout.includes('bpmndi:BPMNDiagram'));
   });
+
 
   it('should write layout XML to an explicit output file', async function() {
     const input = await copyFixture('scenario.simple.bpmn');
@@ -73,6 +76,7 @@ describe('CLI', function() {
     assert.ok((await fs.readFile(output, 'utf8')).includes('bpmndi:BPMNDiagram'));
   });
 
+
   it('should read from stdin and write to stdout', async function() {
     const input = await fs.readFile(
       path.join(fixtures, 'scenario.simple.bpmn'),
@@ -85,6 +89,7 @@ describe('CLI', function() {
     assert.ok(result.stdout.includes('bpmndi:BPMNDiagram'));
   });
 
+
   it('should emit structured layout warnings to stderr', async function() {
     const result = await runCli([
       path.join(fixtures, 'process.application-processing.bpmn'),
@@ -95,6 +100,7 @@ describe('CLI', function() {
     assert.strictEqual(result.code, 0);
     assert.ok(warnings.some(warning => warning.code === 'DI_NOT_CREATED'));
   });
+
 
   it('should expose help, version, and usage failures', async function() {
     const help = await runCli([ '--help' ]);
@@ -109,6 +115,7 @@ describe('CLI', function() {
     assert.match(invalid.stderr, /Unknown option "--unknown"/);
   });
 
+
   it('should preserve the input file when layout fails', async function() {
     const input = await copyFixture('failures/invalid-sequence-flow-endpoint.bpmn');
     const original = await fs.readFile(input, 'utf8');
@@ -119,6 +126,7 @@ describe('CLI', function() {
     assert.strictEqual(await fs.readFile(input, 'utf8'), original);
     assert.match(result.stderr, /LayoutError/);
   });
+
 
   it('should report missing input files', async function() {
     const result = await runCli([
@@ -137,6 +145,7 @@ describe('CLI', function() {
 
     return target;
   }
+
 });
 
 function runCli(arguments_: string[], input?: string): Promise<CliResult> {
