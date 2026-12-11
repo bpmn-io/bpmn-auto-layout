@@ -63,6 +63,7 @@ describe('ProcessPipeline', function() {
       .filter(element => isBpmnType(element, 'bpmn:SequenceFlow'))
       .every(element => child.edges.has(element)));
   });
+
 });
 
 async function importProcess(name: string): Promise<BpmnElementFor<'bpmn:Process'>> {

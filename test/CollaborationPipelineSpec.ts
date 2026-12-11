@@ -47,6 +47,7 @@ describe('CollaborationPipeline', function() {
     assert.ok(result.layout.edges.has(association));
     assert.deepStrictEqual(result.warnings, []);
   });
+
 });
 
 async function importCollaboration(

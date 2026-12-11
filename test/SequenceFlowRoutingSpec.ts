@@ -37,6 +37,7 @@ describe('SequenceFlowRouting', function() {
     ]);
   });
 
+
   it('should prefer an orthogonal cross-band join', function() {
     const source = element('Source');
     const target = element('Target');

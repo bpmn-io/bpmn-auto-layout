@@ -40,6 +40,7 @@ describe('LayoutGroups', function() {
     assert.deepStrictEqual(warnings, []);
   });
 
+
   it('should omit groups without visible members', function() {
     const { moddle, categoryValue, process } = createFixture();
     const group = moddle.create('bpmn:Group', {
@@ -54,6 +55,7 @@ describe('LayoutGroups', function() {
     assert.strictEqual(warnings.length, 1);
     assert.strictEqual(warnings[0].code, 'GROUP_MEMBERS_NOT_FOUND');
   });
+
 });
 
 function createFixture() {

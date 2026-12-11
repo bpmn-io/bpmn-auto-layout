@@ -19,4 +19,5 @@ describe('TypeScript infrastructure', function() {
       height: 40
     });
   });
+
 });

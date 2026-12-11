@@ -49,6 +49,7 @@ describe('SemanticPolicy', function() {
       [ 0, 1, 2 ]
     );
   });
+
 });
 
 function connect(sourceRef: FlowNode, targetRef: FlowNode, id: string): FlowEdge {

@@ -29,4 +29,5 @@ describe('BPMN type guards', function() {
     assert.strictEqual(isBpmnType(flow, 'bpmn:MessageFlow'), false);
     assert.strictEqual(isBpmnElement({}), false);
   });
+
 });

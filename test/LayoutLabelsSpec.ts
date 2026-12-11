@@ -69,6 +69,7 @@ describe('LayoutLabels', function() {
     });
   });
 
+
   it('should place connection labels beside their owning segment', function() {
     const horizontal = edge('Horizontal', [
       { x: 100, y: 100 },
@@ -88,6 +89,7 @@ describe('LayoutLabels', function() {
       x: 505, y: 193, width: 62, height: 14
     });
   });
+
 
   it('should move connection labels to the opposite side when blocked', function() {
     const horizontal = edge('Horizontal', [
@@ -121,6 +123,7 @@ describe('LayoutLabels', function() {
     });
   });
 
+
   it('should prefer connection segments that are not shared', function() {
     const sales = edge('sales', [
       { x: 100, y: 100 },
@@ -151,6 +154,7 @@ describe('LayoutLabels', function() {
     });
   });
 
+
   it('should reserve placed label bounds', function() {
     const first = edge('First', [
       { x: 100, y: 100 },
@@ -165,6 +169,7 @@ describe('LayoutLabels', function() {
 
     assert.ok(!rectanglesOverlap(labelBounds(first), labelBounds(second)));
   });
+
 
   it('should freely move a shape label when owner-relative positions are blocked', function() {
     const event = eventShape('Event', 100, 100);
@@ -188,6 +193,7 @@ describe('LayoutLabels', function() {
     }));
   });
 
+
   it('should keep a clear visual corridor between a label and its owner', function() {
     const subprocess = expandedSubProcess('SubProcess', 0, 100, 400, 250);
     const event = eventShape('manual decision required', 180, 82);
@@ -210,6 +216,7 @@ describe('LayoutLabels', function() {
     assert.ok(label.y + label.height < subprocess.bounds.y);
   });
 
+
   it('should keep labels out of expanded subprocess title bands', function() {
     const subprocess = expandedSubProcess(
       'SubProcess',
@@ -230,6 +237,7 @@ describe('LayoutLabels', function() {
     assert.ok(!rectanglesOverlap(label, titleBand));
   });
 
+
   it('should keep space beside expanded subprocess titles available', function() {
     const subprocess = expandedSubProcess(
       'SubProcess',
@@ -249,12 +257,14 @@ describe('LayoutLabels', function() {
     });
   });
 
+
   it('should reserve enough height for wide unbroken text', function() {
     assert.deepStrictEqual(externalLabelSize('WWWWWWWWWWWWWWW'), {
       width: 81,
       height: 42
     });
   });
+
 
   it('should size short external labels to their content', function() {
     assert.deepStrictEqual(externalLabelSize('nein'), {
@@ -349,6 +359,7 @@ describe('LayoutLabels', function() {
       }
     }
   }
+
 });
 
 function isShapeElement(element: LayoutElement): element is ShapeElement {

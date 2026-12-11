@@ -60,6 +60,7 @@ describe('CompactBands', function() {
       [ 1, 1, 2 ]
     );
   });
+
 });
 
 function flowNode(id: string): FlowNode {

@@ -98,6 +98,7 @@ describe('ArtifactPlacement', function() {
       height: 40
     });
   });
+
 });
 
 function layoutAnnotation(blockerBounds?: Bounds) {

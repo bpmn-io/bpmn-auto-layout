@@ -18,6 +18,7 @@ describe('Fixture benchmark', function() {
     });
   });
 
+
   it('should reject invalid iteration counts', function() {
     for (const value of [ undefined, '0', '-1', '1.5', 'not-a-number' ]) {
       assert.throws(() => parseIterationCount(value), {
@@ -26,6 +27,7 @@ describe('Fixture benchmark', function() {
     }
   });
 
+
   it('should resolve a repository-relative fixture path', async function() {
     const { fixtureRelativePath } = await resolveFixturePath(
       './test/fixtures/scenario.simple.bpmn'
@@ -33,4 +35,5 @@ describe('Fixture benchmark', function() {
 
     assert.strictEqual(fixtureRelativePath, 'scenario.simple.bpmn');
   });
+
 });

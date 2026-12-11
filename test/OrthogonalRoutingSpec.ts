@@ -121,7 +121,9 @@ describe('OrthogonalRouting', function() {
       });
     }, TypeError);
   });
+
 });
+
 
 describe('BpmnOrthogonalRouting', function() {
 
@@ -179,6 +181,7 @@ describe('BpmnOrthogonalRouting', function() {
     assert.strictEqual(sharedRouter.isSegmentClear(points[0], points[1]), true);
     assert.strictEqual(separateRouter.isSegmentClear(points[0], points[1]), false);
   });
+
 });
 
 function element(id: string): BpmnElementFor<'bpmn:Task'> {
