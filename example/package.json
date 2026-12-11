@@ -6,9 +6,9 @@
     "start": "cross-env NODE_ENV=development webpack serve --open"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.0",
-    "@babel/preset-env": "^7.29.0",
-    "@babel/preset-typescript": "^7.29.7",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/preset-typescript": "^7.29.17",
     "@types/downloadjs": "^1.4.6",
     "babel-loader": "^10.0.0",
     "bpmn-js": "^18.12.0",
