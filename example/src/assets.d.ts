@@ -3,3 +3,5 @@ declare module '*.bpmn' {
 
   export default xml;
 }
+
+declare module '*.css';
