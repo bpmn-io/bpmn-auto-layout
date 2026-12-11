@@ -18,7 +18,7 @@ module.exports = {
     rules: [
       {
         test: /\.bpmn$/i,
-        use: 'raw-loader',
+        type: 'asset/source',
       },
       {
         test: /\.[jt]s$/,
